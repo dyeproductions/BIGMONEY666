@@ -271,6 +271,203 @@
     .pot-btn{min-width:96px;padding:12px 14px;font-size:36px}
   }
 
+  /* ---------- DYE Hog Houses: flagship cabinet (blue & gold) ----------
+     All artwork is hand-drawn scalable vector (inline SVG), so it stays
+     razor sharp from a phone screen right up to a 4K TV. */
+  .cabinet.new-game.hog-cabinet{
+    max-width:880px;padding:30px 24px 26px;border-radius:30px;
+    border:3px solid #f5c542;
+    background:
+      radial-gradient(900px 340px at 50% -60px, rgba(56,189,248,.45), transparent 65%),
+      linear-gradient(180deg,#1a45a8 0%,#0d2a6e 34%,#081a4a 72%,#050f30 100%);
+    box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 6px rgba(13,42,110,.9),
+      0 0 44px rgba(56,189,248,.35),inset 0 1px 0 rgba(255,233,168,.5);
+  }
+  .hog-cabinet .game-name{
+    font-size:clamp(38px,8.5vw,64px);letter-spacing:.5px;
+    background:linear-gradient(180deg,#fff3d6 0%,#ffd97a 38%,#f5c542 62%,#c98f12 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 0 rgba(5,20,70,.9)) drop-shadow(0 0 22px rgba(245,197,66,.45));
+  }
+  .hog-cabinet .game-tag{font-size:clamp(16px,3.8vw,20px);font-weight:700;color:#dbeafe}
+  .hog-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+  .hog-badge{
+    border:2px solid rgba(245,197,66,.85);background:rgba(3,10,40,.55);color:var(--gold-soft);
+    border-radius:999px;padding:6px 14px;font-size:13px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase
+  }
+  .hog-scene{
+    margin-top:16px;border:3px solid rgba(245,197,66,.9);border-radius:20px;overflow:hidden;
+    box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 0 0 2px rgba(8,26,74,.8);line-height:0;background:#7dd3fc
+  }
+  .hog-scene svg{width:100%;height:auto;display:block}
+  .hog-scene .cloud-a{animation:cloudDrift 26s ease-in-out infinite alternate}
+  .hog-scene .cloud-b{animation:cloudDrift 34s ease-in-out infinite alternate-reverse}
+  .hog-scene .pig-bob{animation:pigBob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+  .hog-scene .pig-bob2{animation:pigBob 3.1s ease-in-out .5s infinite;transform-box:fill-box;transform-origin:center bottom}
+  .hog-scene .hammer-arm{animation:hammerTap 1.15s ease-in-out infinite;transform-box:fill-box;transform-origin:15% 85%}
+  .hog-scene .wolf-peek{transition:transform 1.2s ease}
+  .hog-scene .window-glow{opacity:.25;transition:opacity 1s ease}
+  .hog-scene .sun-rays{animation:sunSpin 46s linear infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes cloudDrift{from{transform:translateX(-16px)}to{transform:translateX(22px)}}
+  @keyframes pigBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes hammerTap{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-24deg)}60%{transform:rotate(6deg)}}
+  @keyframes sunSpin{to{transform:rotate(360deg)}}
+  .hog-cabinet.bonus-mode .hog-scene .wolf-peek{transform:translateX(-26px)}
+  .hog-cabinet.bonus-mode .hog-scene .window-glow{opacity:.95}
+  .hog-cabinet.bonus-mode .hog-scene{border-color:#38bdf8;box-shadow:0 0 34px rgba(56,189,248,.75)}
+  .hog-cabinet.bonus-mode .bonus-banner{background:linear-gradient(180deg,#7dd3fc,#2563eb);color:#fff}
+
+  /* Hog Street: the house-building tracker */
+  .hog-street{
+    margin-top:16px;background:linear-gradient(180deg,rgba(3,12,48,.72),rgba(3,12,48,.5));
+    border:2px solid rgba(56,189,248,.55);border-radius:18px;padding:12px 14px 10px
+  }
+  .hog-street-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+  .hog-street-title{font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--gold-soft);font-size:14px}
+  .hog-street-status{color:#bfdbfe;font-size:14.5px;font-weight:700}
+  .hog-plots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+  .hog-plot{text-align:center;border-radius:14px;padding:8px 4px 6px;background:rgba(125,211,252,.08);border:1.5px dashed rgba(125,211,252,.4)}
+  .hog-plot svg{width:100%;max-width:104px;height:auto;display:block;margin:0 auto}
+  .hog-plot .plot-label{font-size:11.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#93c5fd;margin-top:4px}
+  .hog-plot.built{border:1.5px solid var(--gold);background:rgba(245,197,66,.14);box-shadow:0 0 16px rgba(245,197,66,.4)}
+  .hog-plot.built .plot-label{color:var(--gold-soft)}
+  .hog-plot.next{border-color:#38bdf8;box-shadow:inset 0 0 0 1px rgba(56,189,248,.6)}
+  .hog-plot.just-built{animation:housePop .8s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes housePop{0%{transform:scale(.6) translateY(14px)}55%{transform:scale(1.14) translateY(-4px)}100%{transform:scale(1)}}
+
+  /* Hog reels: bigger, framed, symbol-tinted cells with vector art */
+  .hog-cabinet .grid5{
+    position:relative;gap:11px;padding:15px;border:3px solid var(--gold);border-radius:22px;
+    background:
+      radial-gradient(700px 260px at 50% -40px, rgba(56,189,248,.5), transparent 70%),
+      linear-gradient(180deg,#0a2a72,#04103a);
+    box-shadow:inset 0 0 40px rgba(0,0,0,.8),0 16px 36px rgba(0,0,0,.5)
+  }
+  .hog-cabinet .cell{
+    height:clamp(102px,21vw,142px);border-radius:16px;gap:3px;
+    background:linear-gradient(180deg,#eaf6ff 0%,#cfeaff 55%,#a9d4ff 100%);
+    box-shadow:inset 0 12px 16px rgba(10,50,140,.3),inset 0 -14px 18px rgba(10,50,140,.3),inset 0 0 0 2px rgba(255,255,255,.65)
+  }
+  .hog-cabinet .cell[data-sym="pig"]{background:linear-gradient(180deg,#fff1f5,#ffd9e6 60%,#ffb9d2)}
+  .hog-cabinet .cell[data-sym="wild"]{background:linear-gradient(180deg,#fff8dd,#ffe9a8 55%,#ffd35e)}
+  .hog-cabinet .cell[data-sym="saw"]{background:linear-gradient(180deg,#dbeafe,#93c5fd 60%,#60a5fa)}
+  .hog-cabinet .cell[data-sym="straw"]{background:linear-gradient(180deg,#fffbe8,#ffedb0 60%,#ffe08a)}
+  .hog-cabinet .cell[data-sym="wood"]{background:linear-gradient(180deg,#fdf3e3,#f3d9ae 60%,#e6bd83)}
+  .hog-cabinet .cell .emo.hog-art{line-height:0}
+  .hog-cabinet .cell .emo.hog-art svg{
+    width:clamp(56px,12vw,92px);height:auto;display:block;
+    filter:drop-shadow(0 5px 6px rgba(5,25,80,.35))
+  }
+  .hog-cabinet .cell .sname{
+    font-size:11px;color:#0d2a6e;background:rgba(255,255,255,.72);
+    border-radius:999px;padding:2px 9px;letter-spacing:.8px
+  }
+  .hog-cabinet .cell.spinning .emo.hog-art{animation:reelRoll .16s linear infinite}
+  @keyframes reelRoll{0%{transform:translateY(-7px)}50%{transform:translateY(7px)}100%{transform:translateY(-7px)}}
+  .hog-cabinet .cell.win{animation:winPulse .55s ease-in-out infinite alternate}
+  @keyframes winPulse{
+    from{box-shadow:inset 0 0 0 4px var(--gold),0 0 14px rgba(245,197,66,.7);transform:scale(1)}
+    to{box-shadow:inset 0 0 0 5px #fff3d6,0 0 30px rgba(245,197,66,1);transform:scale(1.045)}
+  }
+  .hog-cabinet .cell.anticipation{box-shadow:inset 0 0 0 4px #38bdf8,0 0 26px rgba(56,189,248,.95)}
+  .hog-paylines{position:absolute;inset:15px;width:calc(100% - 30px);height:calc(100% - 30px);pointer-events:none;z-index:5}
+  .hog-paylines polyline{fill:none;stroke:#f5c542;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.92;filter:drop-shadow(0 0 7px rgba(245,197,66,.95))}
+  .hog-paylines circle{fill:#fff3d6;stroke:#f5c542;stroke-width:3}
+  .hog-cabinet .spin{font-size:clamp(28px,6.5vw,38px);padding:19px 34px}
+  .hog-cabinet .message{font-size:clamp(19px,4.8vw,27px)}
+  .hog-cabinet .paydetails td .mini-art{display:inline-block;vertical-align:middle;line-height:0;margin-right:8px}
+  .hog-cabinet .paydetails td .mini-art svg{width:42px;height:auto}
+
+  /* Big-win celebration overlay */
+  .hog-win-overlay{
+    position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;gap:2px;
+    align-items:center;justify-content:center;pointer-events:none;opacity:0;text-align:center;padding:20px
+  }
+  .hog-win-overlay.show{opacity:1}
+  .hog-win-overlay .win-word{
+    font-family:Georgia,"Times New Roman",serif;font-weight:900;line-height:1;
+    font-size:clamp(52px,13vw,104px);letter-spacing:2px;
+    background:linear-gradient(180deg,#fff8dd,#ffd97a 45%,#f5c542 70%,#b8860b);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 0 rgba(5,20,70,.95)) drop-shadow(0 0 34px rgba(245,197,66,.8))
+  }
+  .hog-win-overlay.show .win-word{animation:winWordIn .6s cubic-bezier(.2,1.7,.4,1)}
+  @keyframes winWordIn{0%{transform:scale(.3) rotate(-5deg)}100%{transform:scale(1) rotate(-2deg)}}
+  .hog-win-overlay .win-amount{
+    font-family:"Courier New",ui-monospace,monospace;font-weight:900;color:#fff;
+    font-size:clamp(30px,7.5vw,54px);text-shadow:0 0 22px rgba(56,189,248,.95),0 3px 0 #0a2470
+  }
+  .hog-win-overlay .win-sub{color:#dbeafe;font-weight:800;font-size:clamp(15px,3.8vw,20px);text-shadow:0 2px 8px rgba(0,0,0,.7)}
+  .fly-hat{position:fixed;z-index:60;pointer-events:none;line-height:0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+  .fly-hat svg{width:56px;height:auto;display:block}
+  @media (max-width:600px){
+    .cabinet.new-game.hog-cabinet{padding:22px 13px 20px}
+    .hog-cabinet .grid5{gap:6px;padding:9px}
+    .hog-paylines{inset:9px;width:calc(100% - 18px);height:calc(100% - 18px)}
+    .hog-plots{gap:6px}
+    .hog-plot .plot-label{font-size:9.5px}
+    .hog-cabinet .cell .sname{font-size:9px;padding:1px 6px}
+  }
+  /* Hog control deck: the familiar top-slot layout, DYE blue & gold */
+  .hog-cabinet .meters .meter{background:linear-gradient(180deg,#04103a,#02081f);border:2px solid rgba(56,189,248,.6);border-radius:14px;box-shadow:inset 0 0 18px rgba(56,189,248,.25)}
+  .hog-cabinet .meters .v{text-shadow:0 0 12px rgba(245,197,66,.65)}
+  .hog-cabinet .bets{display:none}
+  .hog-deck{
+    display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap;
+    background:linear-gradient(180deg,rgba(4,16,58,.85),rgba(2,8,31,.9));
+    border:2px solid rgba(56,189,248,.5);border-radius:22px;padding:14px 16px;
+    box-shadow:inset 0 1px 0 rgba(125,211,252,.35),0 12px 28px rgba(0,0,0,.45)
+  }
+  .hog-deck .deck-left{display:flex;gap:10px;align-items:center}
+  .hog-deck .deck-mid{display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:1 1 300px;justify-content:center}
+  .deck-round{
+    width:58px;height:58px;min-height:58px;border-radius:50%;flex:0 0 auto;
+    border:2.5px solid var(--gold);background:linear-gradient(180deg,#1d4ed8,#0a2470);
+    color:#fff;font-size:24px;font-weight:900;box-shadow:0 5px 0 #04103a,0 10px 20px rgba(0,0,0,.5)
+  }
+  .deck-round:active{transform:translateY(3px);box-shadow:0 2px 0 #04103a}
+  .deck-round[aria-pressed="false"]{opacity:.55}
+  .deck-bet{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.5);border:2px solid rgba(245,197,66,.7);border-radius:999px;padding:5px}
+  .deck-bet .bet-step{
+    width:48px;height:48px;min-height:48px;border-radius:50%;border:none;flex:0 0 auto;
+    background:linear-gradient(180deg,#38bdf8,#1d4ed8);color:#fff;font-size:30px;font-weight:900;line-height:1;
+    box-shadow:0 4px 0 #0a2470
+  }
+  .deck-bet .bet-step:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #0a2470}
+  .deck-bet .bet-step:disabled{opacity:.4;cursor:not-allowed}
+  .deck-bet .bet-readout{text-align:center;min-width:70px}
+  .deck-bet .bet-readout .k{display:block;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .deck-bet .bet-readout .v{display:block;font-family:"Courier New",ui-monospace,monospace;font-weight:900;font-size:25px;color:var(--gold-soft);line-height:1.1}
+  .deck-pill{
+    border:2.5px solid #38bdf8;white-space:nowrap;background:linear-gradient(180deg,rgba(29,78,216,.55),rgba(10,36,112,.75));
+    color:#e0f2fe;border-radius:999px;padding:11px 15px;font-size:15px;font-weight:900;letter-spacing:1px;
+    box-shadow:0 5px 0 #04103a
+  }
+  .deck-pill:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #04103a}
+  .deck-pill:disabled{opacity:.45;cursor:not-allowed}
+  .deck-pill[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-color:#fff3d6;color:#3a2400;box-shadow:0 5px 0 #7a4a00,0 0 20px rgba(245,197,66,.7)}
+  .hog-cabinet .spin.round-spin{
+    flex:0 0 auto;width:132px;height:132px;max-width:132px;border-radius:50%;padding:0;margin-left:auto;
+    font-size:31px;letter-spacing:2px;color:#fff;
+    background:radial-gradient(circle at 35% 28%,#7dd3fc 0%,#2563eb 45%,#1d4ed8 72%,#0a2470 100%);
+    border:5px solid var(--gold);
+    box-shadow:0 10px 0 #04103a,0 22px 38px rgba(0,0,0,.6),0 0 34px rgba(56,189,248,.65),inset 0 2px 6px rgba(255,255,255,.55)
+  }
+  .hog-cabinet .spin.round-spin:active:not(:disabled){transform:translateY(6px);box-shadow:0 4px 0 #04103a,0 12px 22px rgba(0,0,0,.55),0 0 26px rgba(56,189,248,.6)}
+  .hog-cabinet .spin.round-spin:disabled{opacity:.65;cursor:wait}
+  .hog-cabinet.bonus-mode .spin.round-spin{background:radial-gradient(circle at 35% 28%,#ffe9a8,#f5c542 50%,#b8860b);color:#3a2400}
+  @media (max-width:600px){
+    .hog-cabinet .spin.round-spin{width:112px;height:112px;max-width:112px;font-size:27px}
+    .deck-round{width:52px;height:52px;min-height:52px}
+    .hog-deck{gap:10px;padding:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hog-scene .cloud-a,.hog-scene .cloud-b,.hog-scene .pig-bob,.hog-scene .pig-bob2,
+    .hog-scene .hammer-arm,.hog-scene .sun-rays,.hog-cabinet .cell.win,
+    .hog-cabinet .cell.spinning .emo.hog-art,.hog-plot.just-built,
+    .hog-win-overlay.show .win-word{animation:none}
+  }
+
   /* coin rain */
   .coin{
     position:fixed;top:-40px;width:26px;height:26px;border-radius:50%;z-index:50;pointer-events:none;
@@ -299,6 +496,7 @@
   <section class="room-intro" aria-label="Choose a game">
     <h2>America&rsquo;s favorite slot styles, rebuilt the DYE way</h2>
     <p>Pig house-building, fishing for coin-filled fish, a volcano hold-and-spin, and lucky-88 fortune &mdash; four brand-new original games, plus the Classic 666. All free, all play-money.</p>
+    <p style="margin-top:8px"><strong style="color:var(--gold-soft)">Odds: 98% return to player</strong> in every game &mdash; 98 of every 100 coins wagered come back as wins over time, the house keeps 2. That&rsquo;s the 51/49 split.</p>
     <nav class="picker" id="gamePicker" aria-label="Pick a game">
       <button type="button" class="pick-btn" data-game="hog" aria-pressed="true">&#128055; Hog Houses</button>
       <button type="button" class="pick-btn" data-game="fish" aria-pressed="false">&#127907; Big Catch</button>
@@ -328,7 +526,7 @@
     <div class="bulbs" id="bulbs" aria-hidden="true"></div>
 
     <div class="jackpot">
-      <div class="label">666 Jackpot</div>
+      <div class="label">666 Jackpot &middot; 666&times; Your Bet</div>
       <div class="amount"><span id="jackpot">66,600</span> <small>COINS</small></div>
     </div>
 
@@ -357,25 +555,25 @@
     </div>
 
 
-    <div class="hint">Tip: press the space bar to spin. Four beats to the bar, four beats to choose from — switch anytime, even mid-spin. Three 6s take the whole jackpot.</div>
+    <div class="hint">Tip: press the space bar to spin. Four beats to the bar, four beats to choose from — switch anytime, even mid-spin. Three 6s pay 666&times; your bet.</div>
   </main>
 
   <section class="panels">
     <div class="panel">
       <h2>Pay Table</h2>
       <table aria-label="Payouts, multiplied by your bet">
-        <tr><td class="combo"><span class="r">6 6 6</span></td><td>THE JACKPOT</td></tr>
-        <tr><td class="combo"><span class="r">7 7 7</span></td><td>bet &times; 77</td></tr>
-        <tr><td class="combo">WILD WILD WILD</td><td>bet &times; 50</td></tr>
-        <tr><td class="combo">&#9670; &#9670; &#9670;</td><td>bet &times; 40</td></tr>
-        <tr><td class="combo">BAR BAR BAR</td><td>bet &times; 25</td></tr>
-        <tr><td class="combo">&#9733; &#9733; &#9733;</td><td>bet &times; 15</td></tr>
-        <tr><td class="combo"><span class="r">&#9829; &#9829; &#9829;</span></td><td>bet &times; 10</td></tr>
-        <tr><td class="combo">&#9824; &#9824; &#9824;</td><td>bet &times; 8</td></tr>
-        <tr><td class="combo">Any two <span class="r">7</span>s</td><td>bet &times; 5</td></tr>
-        <tr><td class="combo">Any one <span class="r">&#9829;</span></td><td>bet &times; 1</td></tr>
+        <tr><td class="combo"><span class="r">6 6 6</span></td><td>bet &times; 666 JACKPOT</td></tr>
+        <tr><td class="combo"><span class="r">7 7 7</span></td><td>bet &times; 42</td></tr>
+        <tr><td class="combo">WILD WILD WILD</td><td>bet &times; 25</td></tr>
+        <tr><td class="combo">&#9670; &#9670; &#9670;</td><td>bet &times; 20</td></tr>
+        <tr><td class="combo">BAR BAR BAR</td><td>bet &times; 14</td></tr>
+        <tr><td class="combo">&#9733; &#9733; &#9733;</td><td>bet &times; 10</td></tr>
+        <tr><td class="combo"><span class="r">&#9829; &#9829; &#9829;</span></td><td>bet &times; 6</td></tr>
+        <tr><td class="combo">&#9824; &#9824; &#9824;</td><td>bet &times; 4</td></tr>
+        <tr><td class="combo">Any two <span class="r">7</span>s</td><td>bet &times; 3</td></tr>
+        <tr><td class="combo">Any one <span class="r">&#9829;</span></td><td>half your bet back</td></tr>
       </table>
-      <p style="margin:10px 0 0;color:var(--muted);font-size:14px">WILD stands in for any symbol except 6 — the jackpot has to be earned straight.</p>
+      <p style="margin:10px 0 0;color:var(--muted);font-size:14px">WILD stands in for any symbol except 6 — the jackpot has to be earned straight. Odds: 98% return to player — 98 of every 100 coins wagered come back over time, the house keeps 2 (the 51/49 split).</p>
     </div>
 
     <div class="panel">
@@ -400,14 +598,14 @@
 
   /* Symbols: id, display text, css class, weight on each reel, 3-of-a-kind multiplier */
   var SYMBOLS = [
-    { id:"seven",   text:"7",    cls:"seven",   weight:4,  pay:77 },
+    { id:"seven",   text:"7",    cls:"seven",   weight:4,  pay:42 },
     { id:"six",     text:"6",    cls:"six",     weight:2,  pay:0  },
-    { id:"wild",    text:"WILD", cls:"wild",    weight:3,  pay:50 },
-    { id:"diamond", text:"\u25C6", cls:"diamond", weight:5, pay:40 },
-    { id:"bar",     text:"BAR",  cls:"bar",     weight:6,  pay:25 },
-    { id:"star",    text:"\u2605", cls:"star",  weight:8,  pay:15 },
-    { id:"heart",   text:"\u2665", cls:"heart", weight:10, pay:10 },
-    { id:"spade",   text:"\u2660", cls:"spade", weight:12, pay:8  }
+    { id:"wild",    text:"WILD", cls:"wild",    weight:3,  pay:25 },
+    { id:"diamond", text:"\u25C6", cls:"diamond", weight:5, pay:20 },
+    { id:"bar",     text:"BAR",  cls:"bar",     weight:6,  pay:14 },
+    { id:"star",    text:"\u2605", cls:"star",  weight:8,  pay:10 },
+    { id:"heart",   text:"\u2665", cls:"heart", weight:10, pay:6  },
+    { id:"spade",   text:"\u2660", cls:"spade", weight:12, pay:4  }
   ];
   var TOTAL_WEIGHT = SYMBOLS.reduce(function(s,x){ return s + x.weight; }, 0);
   var BETS = [10, 25, 50, 100, 250, 500];
@@ -795,7 +993,7 @@
   function evaluate(result, betAmt){
     var ids = result.map(function(s){ return s.id; });
     if (ids[0] === "six" && ids[1] === "six" && ids[2] === "six"){
-      return { win: jackpot, kind: "jackpot", label: "6 6 6" };
+      return { win: 666 * betAmt, kind: "jackpot", label: "6 6 6" };
     }
     /* three of a kind, WILD substituting (never for 6) */
     var nonWild = ids.filter(function(id){ return id !== "wild"; });
@@ -811,10 +1009,10 @@
     var sevens = ids.filter(function(id){ return id === "seven" || id === "wild"; }).length;
     var realSevens = ids.filter(function(id){ return id === "seven"; }).length;
     if (realSevens >= 1 && sevens >= 2){
-      return { win: betAmt * 5, kind: "win", label: "Two 7s" };
+      return { win: betAmt * 3, kind: "win", label: "Two 7s" };
     }
     if (ids.indexOf("heart") !== -1){
-      return { win: betAmt * 1, kind: "win", label: "Lucky heart" };
+      return { win: Math.round(betAmt * 0.5), kind: "win", label: "Lucky heart" };
     }
     return { win: 0, kind: "none", label: result.map(function(s){ return s.text; }).join(" ") };
   }
@@ -827,7 +1025,7 @@
   function renderMeters(lastWin){
     $("balance").textContent = fmt(balance);
     $("betDisplay").textContent = fmt(bet);
-    $("jackpot").textContent = fmt(jackpot);
+    $("jackpot").textContent = fmt(666 * bet);
     if (typeof lastWin === "number") $("lastWin").textContent = fmt(lastWin);
   }
   function say(text, cls){
@@ -892,7 +1090,6 @@
     spinning = true;
     spinCount++;
     balance -= bet;
-    jackpot += Math.max(1, Math.round(bet * 0.1));
     renderMeters(0);
     $("spinBtn").disabled = true;
     $("coinsBtn").disabled = true;
@@ -926,7 +1123,6 @@
       reels.forEach(function(r){ r.classList.add("win"); });
       say("6 6 6 — JACKPOT! You take " + fmt(outcome.win) + " coins from BigMoney666.com!", "hell");
       sndJackpot(); coinRain(60);
-      jackpot = 66600;
     } else if (outcome.kind === "big"){
       reels.forEach(function(r){ r.classList.add("win"); });
       say(outcome.label + " — BIG WIN! +" + fmt(outcome.win) + " coins!", "big");
@@ -969,15 +1165,14 @@
     if (soundOn) tone(784, 0, .12, "triangle", .1);
   });
   document.addEventListener("keydown", function(e){
-    if (e.code === "Space" && !/BUTTON|INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+    if (e.code === "Space" && !document.getElementById("game-classic").hidden &&
+        !/BUTTON|INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
       e.preventDefault(); spin();
     }
   });
 
-  /* Jackpot slowly ticks up between spins, like the real cabinets. */
-  setInterval(function(){
-    if (!spinning){ jackpot += 1 + Math.floor(Math.random() * 4); renderMeters(); }
-  }, 4000);
+  /* The 666 jackpot pays a fixed 666x your bet — part of the
+     98% return-to-player odds (house keeps 2%, the 51/49 split). */
 
   renderMeters(0);
 
@@ -1012,70 +1207,74 @@
     [1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],
     [0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[0,1,1,1,0]
   ];
-  var BETS = [10,25,50,100,250];
+  var BETS = [10,20,50,100,250];
   var wallet = 10000;
 
+  /* Odds, set the way John asked: 51/49 — the house keeps 2% and
+     players get 98% back over time (98% RTP) in every game here.
+     Line pays below are multiples of the LINE bet (total bet / 10 lines),
+     the way real cabinets print their pay tables. Pay tables and bonus
+     values were tuned by simulation to land at ~98% return. */
   var GAMES = [
     { id:"hog", name:"DYE Hog Houses",
-      tag:"Build the houses. Collect the hard hats. Keep the wolf out.",
-      bonusType:"freespins", freeCount:8,
-      bonusText:"3 or more \uD83E\uDE9A saws anywhere trigger 8 free spins. During the bonus every \uD83E\uDE96 hard hat that lands pays 1\u00D7 your bet and builds a house \u2014 every 5 houses built pays an extra 10\u00D7 bet. Saws in the bonus add 5 more free spins.",
+      tag:"Build the houses. Collect the blue hard hats. Keep the wolf out.",
+      bonusType:"freespins", freeCount:8, retrigger:5,
+      bonusText:"3 or more saw scatters anywhere trigger 8 free spins. During the bonus every blue hard hat that lands pays a quarter of your bet and builds the next house on Hog Street \u2014 straw, then wood, then blue brick, then the deluxe, then the gold-roofed mansion. Completing the street of 5 pays an extra 2\u00D7 your bet, and saws in the bonus add 5 more free spins.",
       symbols:[
-        {id:"pig",    emo:"\uD83D\uDC37", name:"Pig",        w:6,  pay:[3,10,40]},
-        {id:"brick",  emo:"\uD83E\uDDF1", name:"Brick",      w:8,  pay:[2,6,20]},
-        {id:"hat",    emo:"\uD83E\uDE96", name:"Hard Hat",   w:9,  pay:[2,5,15]},
-        {id:"wood",   emo:"\uD83E\uDEB5", name:"Wood",       w:11, pay:[1,4,12]},
-        {id:"straw",  emo:"\uD83C\uDF3E", name:"Straw",      w:13, pay:[1,3,10]},
-        {id:"hammer", emo:"\uD83D\uDD28", name:"Hammer",     w:13, pay:[1,3,8]},
-        {id:"wild",   emo:"\uD83C\uDFE0", name:"House Wild", w:3,  pay:[5,20,80], wild:true},
-        {id:"saw",    emo:"\uD83E\uDE9A", name:"Saw Scatter",w:3,  scatter:true}
+        {id:"pig",    emo:"\uD83D\uDC37", name:"Builder Pig", w:6,  pay:[14,45,180]},
+        {id:"brick",  emo:"\uD83E\uDDF1", name:"Blue Brick",  w:8,  pay:[9,27,90]},
+        {id:"hat",    emo:"\uD83E\uDE96", name:"Hard Hat",    w:9,  pay:[9,23,68]},
+        {id:"wood",   emo:"\uD83E\uDEB5", name:"Wood",        w:11, pay:[5,18,54]},
+        {id:"straw",  emo:"\uD83C\uDF3E", name:"Straw",       w:13, pay:[5,14,45]},
+        {id:"hammer", emo:"\uD83D\uDD28", name:"Hammer",      w:13, pay:[5,14,36]},
+        {id:"wild",   emo:"\uD83C\uDFE0", name:"House Wild",  w:3,  pay:[23,90,360], wild:true},
+        {id:"saw",    emo:"\uD83E\uDE9A", name:"Saw Scatter", w:3,  scatter:true}
       ]},
     { id:"fish", name:"DYE Big Catch",
       tag:"The fish are full of coins. Land the angler and collect them all.",
-      bonusType:"freespins", freeCount:10,
-      bonusText:"3 or more \u26F5 boats anywhere trigger 10 free spins. In the bonus, fish land carrying coin values \u2014 land a \uD83C\uDFA3 angler and he collects every fish value on screen. Boats in the bonus add 5 more free spins.",
+      bonusType:"freespins", freeCount:8, retrigger:3,
+      bonusText:"3 or more \u26F5 boats anywhere trigger 8 free spins. In the bonus, fish land carrying coin values (shown as a multiple of your bet) \u2014 land a \uD83C\uDFA3 angler and he collects every fish value on screen. Boats in the bonus add 3 more free spins.",
       symbols:[
-        {id:"shark",   emo:"\uD83E\uDD88", name:"Shark",      w:5,  pay:[4,15,60], fish:[5,8,10,15]},
-        {id:"tuna",    emo:"\uD83D\uDC1F", name:"Tuna",       w:8,  pay:[2,6,20],  fish:[2,3,5,8]},
-        {id:"trop",    emo:"\uD83D\uDC20", name:"Reef Fish",  w:10, pay:[1,4,12],  fish:[1,2,3,5]},
-        {id:"crab",    emo:"\uD83E\uDD80", name:"Crab",       w:11, pay:[1,4,12]},
-        {id:"shell",   emo:"\uD83D\uDC1A", name:"Shell",      w:13, pay:[1,3,10]},
-        {id:"anchor",  emo:"\u2693",       name:"Anchor",     w:13, pay:[1,3,8]},
-        {id:"angler",  emo:"\uD83C\uDFA3", name:"Angler",     w:3,  pay:[3,10,40]},
-        {id:"wild",    emo:"\uD83C\uDF0A", name:"Wave Wild",  w:3,  pay:[5,20,80], wild:true},
+        {id:"shark",   emo:"\uD83E\uDD88", name:"Shark",      w:5,  pay:[22,83,330], fish:[0.5,0.8,1,1.5]},
+        {id:"tuna",    emo:"\uD83D\uDC1F", name:"Tuna",       w:8,  pay:[11,33,110], fish:[0.2,0.3,0.5,0.8]},
+        {id:"trop",    emo:"\uD83D\uDC20", name:"Reef Fish",  w:10, pay:[6,22,66],   fish:[0.1,0.2,0.3,0.5]},
+        {id:"crab",    emo:"\uD83E\uDD80", name:"Crab",       w:11, pay:[6,22,66]},
+        {id:"shell",   emo:"\uD83D\uDC1A", name:"Shell",      w:13, pay:[6,17,55]},
+        {id:"anchor",  emo:"\u2693",       name:"Anchor",     w:13, pay:[6,17,44]},
+        {id:"angler",  emo:"\uD83C\uDFA3", name:"Angler",     w:3,  pay:[17,55,220]},
+        {id:"wild",    emo:"\uD83C\uDF0A", name:"Wave Wild",  w:3,  pay:[28,110,440], wild:true},
         { id:"boat",   emo:"\u26F5",       name:"Boat Scatter",w:3, scatter:true}
       ]},
     { id:"volcano", name:"DYE Volcano Coins",
       tag:"Six coins wake the volcano \u2014 then hold and spin for the big ones.",
       bonusType:"hold",
-      bonusText:"Land 6 or more \uD83E\uDE99 coins anywhere to start Hold & Spin: the coins lock in place, you get 3 respins, and every new coin that lands locks too and resets your respins to 3. Fill all 15 spots for a grand prize of 100\u00D7 your bet on top of the coin values.",
+      bonusText:"Land 6 or more \uD83E\uDE99 coins anywhere to start Hold & Spin: the coins lock in place, you get 3 respins, and every new coin that lands locks too and resets your respins to 3. Coin values are shown as a multiple of your bet. Fill all 15 spots for a grand prize of 100\u00D7 your bet on top of the coin values.",
       symbols:[
-        {id:"gem",     emo:"\uD83D\uDC8E", name:"Gem",       w:5,  pay:[4,15,60]},
-        {id:"flame",   emo:"\uD83D\uDD25", name:"Flame",     w:8,  pay:[2,6,20]},
-        {id:"volcano", emo:"\uD83C\uDF0B", name:"Volcano",   w:9,  pay:[2,5,15]},
-        {id:"palm",    emo:"\uD83C\uDF34", name:"Palm",      w:11, pay:[1,4,12]},
-        {id:"pine",    emo:"\uD83C\uDF4D", name:"Pineapple", w:12, pay:[1,3,10]},
-        {id:"coco",    emo:"\uD83E\uDD65", name:"Coconut",   w:12, pay:[1,3,8]},
-        {id:"wild",    emo:"\u2B50",       name:"Star Wild", w:3,  pay:[5,20,80], wild:true},
+        {id:"gem",     emo:"\uD83D\uDC8E", name:"Gem",       w:5,  pay:[32,120,480]},
+        {id:"flame",   emo:"\uD83D\uDD25", name:"Flame",     w:8,  pay:[16,48,160]},
+        {id:"volcano", emo:"\uD83C\uDF0B", name:"Volcano",   w:9,  pay:[16,40,120]},
+        {id:"palm",    emo:"\uD83C\uDF34", name:"Palm",      w:11, pay:[8,32,96]},
+        {id:"pine",    emo:"\uD83C\uDF4D", name:"Pineapple", w:12, pay:[8,24,80]},
+        {id:"coco",    emo:"\uD83E\uDD65", name:"Coconut",   w:12, pay:[8,24,64]},
+        {id:"wild",    emo:"\u2B50",       name:"Star Wild", w:3,  pay:[40,160,640], wild:true},
         {id:"coin",    emo:"\uD83E\uDE99", name:"Coin",      w:14, coin:true}
       ]},
     { id:"lucky", name:"DYE Lucky Fortune",
       tag:"Lucky 88s, dragons and gold pots. Pick a pot, take the fortune.",
       bonusType:"pick",
-      bonusText:"3 or more \uD83E\uDDE7 red envelopes anywhere open the fortune pots: pick one of three gold pots to reveal a prize of 10\u00D7, 25\u00D7, 50\u00D7 or a lucky 88\u00D7 your bet.",
+      bonusText:"3 or more \uD83E\uDDE7 envelopes anywhere open the fortune pots: pick one of three gold pots to reveal a prize of 5\u00D7, 10\u00D7, 20\u00D7 or 40\u00D7 your bet.",
       symbols:[
-        {id:"lucky88", emo:"88",           name:"Lucky 88",    w:5,  pay:[8,30,100]},
-        {id:"dragon",  emo:"\uD83D\uDC09", name:"Dragon",      w:6,  pay:[3,10,40]},
-        {id:"pot",     emo:"\uD83C\uDFFA", name:"Gold Pot",    w:9,  pay:[2,5,15]},
-        {id:"lantern", emo:"\uD83C\uDFEE", name:"Lantern",     w:11, pay:[1,4,12]},
-        {id:"goldcoin",emo:"\uD83E\uDE99", name:"Gold Coin",   w:11, pay:[1,3,10]},
-        {id:"orange",  emo:"\uD83C\uDF4A", name:"Orange",      w:13, pay:[1,3,10]},
-        {id:"turtle",  emo:"\uD83D\uDC22", name:"Turtle",      w:13, pay:[1,3,8]},
-        {id:"wild",    emo:"\uD83E\uDDE8", name:"Firecracker Wild", w:3, pay:[5,20,80], wild:true},
+        {id:"lucky88", emo:"88",           name:"Lucky 88",    w:5,  pay:[40,150,500]},
+        {id:"dragon",  emo:"\uD83D\uDC09", name:"Dragon",      w:6,  pay:[20,65,260]},
+        {id:"pot",     emo:"\uD83C\uDFFA", name:"Gold Pot",    w:9,  pay:[13,33,98]},
+        {id:"lantern", emo:"\uD83C\uDFEE", name:"Lantern",     w:11, pay:[7,26,78]},
+        {id:"goldcoin",emo:"\uD83E\uDE99", name:"Gold Coin",   w:11, pay:[7,20,65]},
+        {id:"orange",  emo:"\uD83C\uDF4A", name:"Orange",      w:13, pay:[7,20,65]},
+        {id:"turtle",  emo:"\uD83D\uDC22", name:"Turtle",      w:13, pay:[7,20,52]},
+        {id:"wild",    emo:"\uD83E\uDDE8", name:"Firecracker Wild", w:3, pay:[33,130,520], wild:true},
         {id:"envelope",emo:"\uD83E\uDDE7", name:"Envelope Scatter", w:3, scatter:true}
       ]}
   ];
-
   function fmt(n){ return n.toLocaleString("en-US"); }
   function el(tag, cls, text){
     var e = document.createElement(tag);
@@ -1087,7 +1286,9 @@
   /* Simple synthesized effects for the new games (the beat deck
      above still runs the music for the whole room). */
   var actx = null;
+  var newSoundOn = true;
   function beep(freq, delay, dur, vol){
+    if (!newSoundOn) return;
     try{
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -1121,6 +1322,230 @@
     }
   }
 
+  /* ============================================================
+     DYE Hog Houses artwork — original hand-drawn vector art.
+     Every symbol, pig, house and the whole street scene are inline
+     SVG, so they stay crisp at any size, phone to 4K. Blue & gold.
+     ============================================================ */
+  function hogSvg(inner, vb){
+    return '<svg viewBox="' + (vb || "0 0 120 120") + '" role="img" aria-hidden="true" focusable="false">' + inner + "</svg>";
+  }
+  var HOG_ART = {
+    pig: hogSvg(
+      '<path d="M28 34 L20 12 L44 22 Z" fill="#f78fb0" stroke="#d14d79" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M92 34 L100 12 L76 22 Z" fill="#f78fb0" stroke="#d14d79" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M31 30 L27 19 L40 24 Z" fill="#ffc2d4"/><path d="M89 30 L93 19 L80 24 Z" fill="#ffc2d4"/>' +
+      '<ellipse cx="60" cy="68" rx="40" ry="37" fill="#ffb6c9" stroke="#d14d79" stroke-width="3.5"/>' +
+      '<ellipse cx="38" cy="82" rx="8" ry="6" fill="#ff8fab" opacity=".65"/><ellipse cx="82" cy="82" rx="8" ry="6" fill="#ff8fab" opacity=".65"/>' +
+      '<circle cx="45" cy="62" r="5" fill="#26262e"/><circle cx="75" cy="62" r="5" fill="#26262e"/>' +
+      '<circle cx="47" cy="60" r="1.8" fill="#fff"/><circle cx="77" cy="60" r="1.8" fill="#fff"/>' +
+      '<ellipse cx="60" cy="80" rx="15" ry="11" fill="#ff8fab" stroke="#d14d79" stroke-width="3"/>' +
+      '<ellipse cx="54" cy="80" rx="3" ry="4.5" fill="#b83a63"/><ellipse cx="66" cy="80" rx="3" ry="4.5" fill="#b83a63"/>' +
+      '<path d="M50 96 Q60 103 70 96" fill="none" stroke="#b83a63" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M26 46 A36 30 0 0 1 94 46 Z" fill="#2563eb" stroke="#0a2470" stroke-width="3.5"/>' +
+      '<rect x="52" y="14" width="16" height="14" rx="5" fill="#38bdf8" stroke="#0a2470" stroke-width="3"/>' +
+      '<rect x="18" y="44" width="84" height="10" rx="5" fill="#1d4ed8" stroke="#0a2470" stroke-width="3"/>' +
+      '<path d="M36 32 A30 24 0 0 1 52 20" fill="none" stroke="#bae6fd" stroke-width="5" stroke-linecap="round"/>'),
+    brick: hogSvg(
+      '<g stroke="#0a2470" stroke-width="3">' +
+      '<rect x="14" y="76" width="44" height="22" rx="4" fill="#2563eb"/><rect x="62" y="76" width="44" height="22" rx="4" fill="#1d4ed8"/>' +
+      '<rect x="26" y="52" width="44" height="22" rx="4" fill="#3b82f6"/><rect x="74" y="52" width="36" height="22" rx="4" fill="#2563eb"/>' +
+      '<rect x="38" y="28" width="44" height="22" rx="4" fill="#60a5fa"/></g>' +
+      '<g stroke="#dbeafe" stroke-width="2.5" opacity=".8"><path d="M20 87 H52 M68 87 H100 M32 63 H64 M44 39 H76"/></g>' +
+      '<path d="M84 22 L104 8 L108 20 L90 32 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>' +
+      '<rect x="76" y="28" width="14" height="8" rx="3" transform="rotate(-38 83 32)" fill="#92400e"/>'),
+    hat: hogSvg(
+      '<ellipse cx="60" cy="94" rx="42" ry="8" fill="#0a2470" opacity=".18"/>' +
+      '<path d="M27 80 A34 48 0 0 1 93 80 Z" fill="#2563eb" stroke="#0a2470" stroke-width="4"/>' +
+      '<rect x="50" y="22" width="20" height="22" rx="7" fill="#38bdf8" stroke="#0a2470" stroke-width="3.5"/>' +
+      '<rect x="12" y="76" width="96" height="14" rx="7" fill="#1d4ed8" stroke="#0a2470" stroke-width="3.5"/>' +
+      '<path d="M36 66 A28 38 0 0 1 47 38" fill="none" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M60 58 l3.4 7 7.6 1 -5.5 5.3 1.3 7.5 -6.8 -3.6 -6.8 3.6 1.3 -7.5 -5.5 -5.3 7.6 -1 Z" fill="#f5c542" stroke="#b8860b" stroke-width="2"/>'),
+    wood: hogSvg(
+      '<g stroke="#7c4a12" stroke-width="3.5">' +
+      '<rect x="12" y="26" width="96" height="20" rx="5" fill="#c98a45"/>' +
+      '<rect x="12" y="50" width="96" height="20" rx="5" fill="#b87733"/>' +
+      '<rect x="12" y="74" width="96" height="20" rx="5" fill="#d69a52"/></g>' +
+      '<g fill="none" stroke="#8a5a1e" stroke-width="2.5" opacity=".75">' +
+      '<path d="M20 36 Q45 31 70 36 T102 36 M20 60 Q45 55 70 60 T102 60 M20 84 Q45 79 70 84 T102 84"/></g>' +
+      '<g fill="#5b3a10"><circle cx="22" cy="36" r="3"/><circle cx="98" cy="36" r="3"/><circle cx="22" cy="60" r="3"/>' +
+      '<circle cx="98" cy="60" r="3"/><circle cx="22" cy="84" r="3"/><circle cx="98" cy="84" r="3"/></g>' +
+      '<path d="M84 100 l14 -8 M90 104 l12 -7" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>'),
+    straw: hogSvg(
+      '<g stroke="#b8860b" stroke-width="3" stroke-linecap="round">' +
+      '<path d="M38 34 Q34 16 24 8 M52 32 Q50 14 42 5 M68 32 Q70 14 78 5 M82 34 Q86 16 96 8"/></g>' +
+      '<g fill="#f5c542" stroke="#b8860b" stroke-width="2.5">' +
+      '<ellipse cx="24" cy="10" rx="6" ry="10" transform="rotate(-24 24 10)"/>' +
+      '<ellipse cx="43" cy="8" rx="6" ry="10" transform="rotate(-10 43 8)"/>' +
+      '<ellipse cx="77" cy="8" rx="6" ry="10" transform="rotate(10 77 8)"/>' +
+      '<ellipse cx="96" cy="10" rx="6" ry="10" transform="rotate(24 96 10)"/></g>' +
+      '<rect x="16" y="34" width="88" height="64" rx="18" fill="#ffd35e" stroke="#b8860b" stroke-width="4"/>' +
+      '<g stroke="#e0a81c" stroke-width="3"><path d="M32 40 V92 M48 38 V94 M64 38 V94 M80 38 V94 M94 42 V90"/></g>' +
+      '<rect x="14" y="54" width="92" height="10" fill="#2563eb"/><rect x="14" y="76" width="92" height="10" fill="#1d4ed8"/>'),
+    hammer: hogSvg(
+      '<rect x="52" y="44" width="15" height="64" rx="7" transform="rotate(32 60 76)" fill="#b87733" stroke="#7c4a12" stroke-width="3.5"/>' +
+      '<path d="M22 40 Q20 18 44 14 L84 14 Q96 14 96 28 Q96 42 84 42 L52 42 Q34 52 22 40 Z" fill="#94a3b8" stroke="#475569" stroke-width="4" stroke-linejoin="round"/>' +
+      '<rect x="80" y="14" width="16" height="28" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="3.5"/>' +
+      '<path d="M30 26 Q44 20 62 21" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M18 66 l-8 6 M24 80 l-10 2 M98 62 l9 -5" stroke="#f5c542" stroke-width="4.5" stroke-linecap="round"/>'),
+    wild: hogSvg(
+      '<circle cx="60" cy="52" r="46" fill="#f5c542" opacity=".28"/>' +
+      '<rect x="88" y="24" width="13" height="24" fill="#2563eb" stroke="#0a2470" stroke-width="3"/>' +
+      '<circle cx="94" cy="16" r="6" fill="#e0f2fe"/><circle cx="102" cy="9" r="4.5" fill="#e0f2fe"/>' +
+      '<path d="M16 56 L60 18 L104 56 Z" fill="#1d4ed8" stroke="#0a2470" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M16 56 L60 18 L104 56" fill="none" stroke="#f5c542" stroke-width="5" stroke-linejoin="round"/>' +
+      '<rect x="28" y="54" width="64" height="42" fill="#dbeafe" stroke="#0a2470" stroke-width="4"/>' +
+      '<rect x="52" y="70" width="17" height="26" rx="8" fill="#2563eb" stroke="#0a2470" stroke-width="3"/>' +
+      '<circle cx="65" cy="84" r="2.4" fill="#f5c542"/>' +
+      '<rect x="34" y="64" width="13" height="13" fill="#ffe9a8" stroke="#0a2470" stroke-width="3"/>' +
+      '<rect x="74" y="64" width="13" height="13" fill="#ffe9a8" stroke="#0a2470" stroke-width="3"/>' +
+      '<rect x="26" y="98" width="68" height="18" rx="9" fill="#0a2470" stroke="#f5c542" stroke-width="3"/>' +
+      '<text x="60" y="112" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="15" fill="#ffd97a" letter-spacing="3">WILD</text>'),
+    saw: hogSvg(
+      '<path d="M60 4 L68 20 L86 10 L88 29 L106 26 L99 43 L116 48 L104 60 L116 72 L99 77 L106 94 L88 91 L86 110 L68 100 L60 116 L52 100 L34 110 L32 91 L14 94 L21 77 L4 72 L16 60 L4 48 L21 43 L14 26 L32 29 L34 10 L52 20 Z" fill="#f5c542" opacity=".5"/>' +
+      '<circle cx="52" cy="58" r="34" fill="#cbd5e1" stroke="#64748b" stroke-width="4"/>' +
+      '<circle cx="52" cy="58" r="34" fill="none" stroke="#94a3b8" stroke-width="9" stroke-dasharray="5 6"/>' +
+      '<circle cx="52" cy="58" r="17" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>' +
+      '<circle cx="52" cy="58" r="6" fill="#2563eb" stroke="#0a2470" stroke-width="3"/>' +
+      '<path d="M78 78 L104 96 Q112 102 105 110 Q98 117 90 110 L70 90 Z" fill="#1d4ed8" stroke="#0a2470" stroke-width="3.5" stroke-linejoin="round"/>' +
+      '<path d="M24 34 A30 30 0 0 1 44 26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>')
+  };
+
+  /* One house on Hog Street, by stage: 1 straw, 2 wood, 3 blue brick,
+     4 deluxe, 5 mansion. Unbuilt plots show as a ghost outline. */
+  var HOG_STAGES = ["Straw House","Wood House","Blue Brick","Deluxe","Mansion"];
+  function hogHouseArt(stage, built){
+    var wall = ["#ffe9a8","#d69a52","#3b82f6","#60a5fa","#1d4ed8"][stage-1];
+    var roof = ["#e0a81c","#1d4ed8","#0a2470","#2563eb","#f5c542"][stage-1];
+    var op = built ? "1" : ".32";
+    var s = '<g opacity="' + op + '">';
+    s += '<ellipse cx="60" cy="94" rx="46" ry="6" fill="#0a2470" opacity=".25"/>';
+    if (stage >= 3) s += '<rect x="86" y="18" width="11" height="22" fill="#2563eb" stroke="#0a2470" stroke-width="2.5"/>';
+    if (stage === 5){
+      s += '<rect x="14" y="46" width="92" height="46" fill="' + wall + '" stroke="#0a2470" stroke-width="3"/>' +
+           '<path d="M8 48 L60 16 L112 48 Z" fill="' + roof + '" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/>' +
+           '<rect x="52" y="6" width="4" height="16" fill="#0a2470"/><path d="M56 6 L74 11 L56 17 Z" fill="#38bdf8"/>' +
+           '<g class="window-glow" fill="#ffe9a8" stroke="#0a2470" stroke-width="2.5"><rect x="22" y="56" width="13" height="15"/><rect x="85" y="56" width="13" height="15"/><rect x="53" y="34" width="14" height="13"/></g>' +
+           '<g fill="#dbeafe"><rect x="40" y="54" width="6" height="38"/><rect x="74" y="54" width="6" height="38"/></g>' +
+           '<rect x="51" y="66" width="18" height="26" rx="8" fill="#0a2470" stroke="#f5c542" stroke-width="2.5"/>';
+    } else {
+      var w = stage === 4 ? 76 : 62, x = 60 - w/2;
+      s += '<rect x="' + x + '" y="50" width="' + w + '" height="42" fill="' + wall + '" stroke="#0a2470" stroke-width="3"/>';
+      if (stage === 1) s += '<g stroke="#e0a81c" stroke-width="2.5"><path d="M38 56 V88 M52 56 V88 M68 56 V88 M82 56 V88"/></g>';
+      if (stage === 2) s += '<g stroke="#8a5a1e" stroke-width="2.5"><path d="M' + x + ' 62 H' + (x+w) + ' M' + x + ' 74 H' + (x+w) + ' M' + x + ' 86 H' + (x+w) + '"/></g>';
+      if (stage >= 3) s += '<g stroke="#dbeafe" stroke-width="2" opacity=".75"><path d="M' + x + ' 62 H' + (x+w) + ' M' + x + ' 76 H' + (x+w) + ' M42 50 V62 M62 50 V62 M82 50 V62 M52 62 V76 M72 62 V76 M42 76 V92 M72 76 V92"/></g>';
+      s += '<path d="M' + (x-8) + ' 52 L60 22 L' + (x+w+8) + ' 52 Z" fill="' + roof + '" stroke="#0a2470" stroke-width="3" stroke-linejoin="round"/>';
+      if (stage === 1) s += '<g stroke="#b8860b" stroke-width="2.5"><path d="M34 46 L60 26 M48 40 L60 28 M86 46 L60 26 M72 40 L60 28"/></g>';
+      s += '<rect x="52" y="68" width="16" height="24" rx="7" fill="#0a2470"/>' +
+           '<rect x="' + (x+7) + '" y="60" width="12" height="12" class="window-glow" fill="#ffe9a8" stroke="#0a2470" stroke-width="2.5"/>';
+      if (stage >= 4) s += '<rect x="' + (x+w-19) + '" y="60" width="12" height="12" class="window-glow" fill="#ffe9a8" stroke="#0a2470" stroke-width="2.5"/>' +
+           '<path d="M' + (x-8) + ' 52 L60 22 L' + (x+w+8) + ' 52" fill="none" stroke="#f5c542" stroke-width="3.5"/>';
+    }
+    s += "</g>";
+    return hogSvg(s, "0 0 120 100");
+  }
+
+  function hogPigFigure(x, y, scale, flip, hammer){
+    var g = '<g transform="translate(' + x + " " + y + ") scale(" + (flip ? -scale : scale) + " " + scale + ')">';
+    g += '<rect x="-13" y="34" width="10" height="20" rx="4" fill="#1d4ed8"/><rect x="4" y="34" width="10" height="20" rx="4" fill="#1d4ed8"/>' +
+         '<ellipse cx="-9" cy="56" rx="9" ry="5" fill="#0a2470"/><ellipse cx="10" cy="56" rx="9" ry="5" fill="#0a2470"/>' +
+         '<ellipse cx="0" cy="16" rx="24" ry="26" fill="#ffb6c9" stroke="#d14d79" stroke-width="3"/>' +
+         '<path d="M-18 2 h36 v26 a18 14 0 0 1 -36 0 Z" fill="#2563eb"/>' +
+         '<rect x="-18" y="-8" width="8" height="14" fill="#2563eb"/><rect x="10" y="-8" width="8" height="14" fill="#2563eb"/>' +
+         '<circle cx="-8" cy="12" r="3" fill="#f5c542"/><circle cx="8" cy="12" r="3" fill="#f5c542"/>' +
+         '<path d="M-22 6 Q-34 18 -30 30" fill="none" stroke="#f78fb0" stroke-width="9" stroke-linecap="round"/>';
+    if (hammer){
+      g += '<g class="hammer-arm"><path d="M22 4 Q36 -4 40 -16" fill="none" stroke="#f78fb0" stroke-width="9" stroke-linecap="round"/>' +
+           '<rect x="36" y="-38" width="7" height="26" rx="3" transform="rotate(18 40 -25)" fill="#b87733"/>' +
+           '<rect x="28" y="-48" width="30" height="13" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="2.5"/></g>';
+    } else {
+      g += '<path d="M22 6 Q34 18 30 30" fill="none" stroke="#f78fb0" stroke-width="9" stroke-linecap="round"/>';
+    }
+    g += '<path d="M-17 -34 L-22 -50 L-6 -42 Z" fill="#f78fb0" stroke="#d14d79" stroke-width="2.5" stroke-linejoin="round"/>' +
+         '<path d="M17 -34 L22 -50 L6 -42 Z" fill="#f78fb0" stroke="#d14d79" stroke-width="2.5" stroke-linejoin="round"/>' +
+         '<circle cx="0" cy="-24" r="21" fill="#ffb6c9" stroke="#d14d79" stroke-width="3"/>' +
+         '<circle cx="-8" cy="-27" r="3" fill="#26262e"/><circle cx="8" cy="-27" r="3" fill="#26262e"/>' +
+         '<ellipse cx="0" cy="-16" rx="9" ry="6.5" fill="#ff8fab" stroke="#d14d79" stroke-width="2.5"/>' +
+         '<ellipse cx="-3.5" cy="-16" rx="1.8" ry="2.8" fill="#b83a63"/><ellipse cx="3.5" cy="-16" rx="1.8" ry="2.8" fill="#b83a63"/>' +
+         '<path d="M-20 -36 A22 18 0 0 1 20 -36 Z" fill="#2563eb" stroke="#0a2470" stroke-width="3"/>' +
+         '<rect x="-24" y="-38" width="48" height="7" rx="3.5" fill="#1d4ed8" stroke="#0a2470" stroke-width="2.5"/></g>';
+    return g;
+  }
+
+  /* The Hog Street scene across the top of the cabinet. */
+  function hogSceneArt(){
+    var rays = "";
+    for (var i = 0; i < 12; i++){
+      rays += '<path d="M0 -58 L7 -40 L-7 -40 Z" fill="#ffd35e" opacity=".8" transform="rotate(' + (i*30) + ')"/>';
+    }
+    var fence = "";
+    for (var f = 0; f < 22; f++){
+      fence += '<rect x="' + (8 + f*40) + '" y="238" width="7" height="30" rx="3" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>';
+    }
+    var flowers = "";
+    var flowerCols = ["#f5c542","#38bdf8","#fff","#ff8fab"];
+    for (var n = 0; n < 26; n++){
+      flowers += '<circle cx="' + (24 + n*33) + '" cy="' + (282 + (n%3)*7) + '" r="4" fill="' + flowerCols[n%4] + '"/>';
+    }
+    return '<svg viewBox="0 0 880 310" role="img" aria-label="Hog Street: three builder pigs, their straw, wood and blue-brick houses and a mansion, with a wolf peeking from behind a tree" focusable="false">' +
+      '<defs>' +
+      '<linearGradient id="hogSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#7dd3fc"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>' +
+      '<linearGradient id="hogHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#16a34a"/></linearGradient>' +
+      '<radialGradient id="hogSun" cx=".4" cy=".4" r=".8"><stop offset="0" stop-color="#fff8dd"/><stop offset=".6" stop-color="#ffd35e"/><stop offset="1" stop-color="#f5c542"/></radialGradient>' +
+      '</defs>' +
+      '<rect width="880" height="310" fill="url(#hogSky)"/>' +
+      '<g transform="translate(792 62)"><g class="sun-rays">' + rays + '</g><circle r="34" fill="url(#hogSun)" stroke="#e0a81c" stroke-width="3"/></g>' +
+      '<g class="cloud-a" fill="#fff" opacity=".95"><ellipse cx="150" cy="52" rx="52" ry="20"/><ellipse cx="188" cy="42" rx="38" ry="18"/><ellipse cx="114" cy="44" rx="32" ry="15"/></g>' +
+      '<g class="cloud-b" fill="#fff" opacity=".9"><ellipse cx="520" cy="40" rx="46" ry="17"/><ellipse cx="552" cy="31" rx="32" ry="15"/></g>' +
+      '<path d="M300 66 q8 -8 16 0 M330 58 q8 -8 16 0" fill="none" stroke="#0a2470" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M0 196 Q180 140 380 182 T880 168 V310 H0 Z" fill="url(#hogHill)"/>' +
+      '<path d="M0 246 Q300 214 880 238 V310 H0 Z" fill="#15803d"/>' +
+      /* houses, left to right: straw, wood, blue brick, mansion */
+      '<g transform="translate(52 118) scale(1.15)">' + hogHouseInner(1) + "</g>" +
+      '<g transform="translate(228 104) scale(1.3)">' + hogHouseInner(2) + "</g>" +
+      '<g transform="translate(428 92) scale(1.45)">' + hogHouseInner(3) + "</g>" +
+      '<g transform="translate(616 78) scale(1.6)">' + hogHouseInner(5) + "</g>" +
+      /* trees */
+      '<g><rect x="196" y="196" width="12" height="44" fill="#7c4a12"/><circle cx="202" cy="182" r="34" fill="#16a34a"/><circle cx="178" cy="198" r="24" fill="#22c55e"/><circle cx="226" cy="198" r="24" fill="#15803d"/></g>' +
+      '<g><rect x="824" y="176" width="14" height="66" fill="#7c4a12"/><circle cx="831" cy="156" r="42" fill="#14532d"/><circle cx="800" cy="176" r="28" fill="#166534"/><circle cx="862" cy="176" r="28" fill="#14532d"/></g>' +
+      /* the wolf, peeking from behind the big tree */
+      '<g class="wolf-peek"><g transform="translate(806 196)">' +
+      '<path d="M-16 -34 L-24 -58 L-4 -44 Z" fill="#64748b" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M14 -36 L20 -60 L32 -40 Z" fill="#64748b" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>' +
+      '<ellipse cx="4" cy="-18" rx="26" ry="24" fill="#94a3b8" stroke="#334155" stroke-width="3"/>' +
+      '<path d="M-22 -8 Q-40 2 -24 10 Q-10 14 0 8 L0 -14 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>' +
+      '<circle cx="-26" cy="2" r="5" fill="#1e293b"/>' +
+      '<circle cx="-4" cy="-26" r="4" fill="#1e293b"/><circle cx="16" cy="-26" r="4" fill="#f5c542"/>' +
+      '<path d="M-12 -36 L4 -30 M24 -36 L12 -30" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M-18 12 l5 8 5 -8 5 8 5 -8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>' +
+      "</g></g>" +
+      '<rect x="0" y="248" width="880" height="7" fill="#bfdbfe"/>' + fence +
+      '<path d="M330 310 L430 252 L520 252 L640 310 Z" fill="#d6b98a"/>' +
+      '<path d="M452 310 L472 252 M540 310 L512 252" stroke="#b89a68" stroke-width="4"/>' +
+      flowers +
+      /* street sign */
+      '<g transform="translate(112 216)"><rect x="-4" y="0" width="8" height="52" fill="#7c4a12"/>' +
+      '<rect x="-76" y="-30" width="152" height="34" rx="9" fill="#0a2470" stroke="#f5c542" stroke-width="3.5"/>' +
+      '<text x="0" y="-7" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="17" fill="#ffd97a" letter-spacing="1.5">HOG STREET</text></g>' +
+      /* the three builder pigs */
+      '<g class="pig-bob">' + hogPigFigure(300, 238, 1.05, false, true) + "</g>" +
+      '<g class="pig-bob2">' + hogPigFigure(560, 244, 0.95, true, false) + "</g>" +
+      '<g class="pig-bob">' + hogPigFigure(668, 252, 0.72, false, false) + "</g>" +
+      /* a stack of blue bricks and a wheelbarrow of straw */
+      '<g transform="translate(368 272)"><rect x="0" y="12" width="34" height="14" rx="3" fill="#2563eb" stroke="#0a2470" stroke-width="2.5"/>' +
+      '<rect x="36" y="12" width="34" height="14" rx="3" fill="#1d4ed8" stroke="#0a2470" stroke-width="2.5"/>' +
+      '<rect x="17" y="-3" width="34" height="14" rx="3" fill="#3b82f6" stroke="#0a2470" stroke-width="2.5"/></g>' +
+      '<g transform="translate(150 272)"><path d="M0 0 H64 L52 24 H12 Z" fill="#2563eb" stroke="#0a2470" stroke-width="3" stroke-linejoin="round"/>' +
+      '<ellipse cx="32" cy="-2" rx="30" ry="11" fill="#ffd35e" stroke="#b8860b" stroke-width="2.5"/>' +
+      '<circle cx="18" cy="30" r="8" fill="#0a2470"/><path d="M58 18 L78 8" stroke="#0a2470" stroke-width="5" stroke-linecap="round"/></g>' +
+      "</svg>";
+  }
+  /* House shapes without the outer <svg>, for placing in the scene. */
+  function hogHouseInner(stage){
+    var art = hogHouseArt(stage, true);
+    return art.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+  }
+
   var states = {};
 
   function pickSymbol(cfg){
@@ -1133,7 +1558,7 @@
     return cfg.symbols[cfg.symbols.length - 1];
   }
   function coinValue(){
-    var vals = [1,1,1,2,2,2,3,3,5,5,8,10,15];
+    var vals = [0.2,0.2,0.2,0.5,0.5,0.5,0.8,0.8,1,1,1.5,2,3];
     return vals[Math.floor(Math.random()*vals.length)];
   }
 
@@ -1141,7 +1566,8 @@
     var st = states[cfg.id] = {
       cfg:cfg, bet:50, spinning:false, lastWin:0,
       freeLeft:0, inBonus:false, bonusWin:0, houses:0,
-      hold:null, pickPending:false, cells:[], grid:[], values:[]
+      hold:null, pickPending:false, cells:[], grid:[], values:[],
+      autoLeft:0, autoToken:0, turbo:false, streetShown:-1
     };
 
     var sec = el("section","cabinet new-game");
@@ -1150,8 +1576,39 @@
     sec.setAttribute("aria-label", cfg.name + " slot machine");
     sec.appendChild(el("div","game-name",cfg.name));
     sec.appendChild(el("div","game-tag",cfg.tag));
+    if (cfg.id === "hog"){
+      sec.classList.add("hog-cabinet");
+      var badges = el("div","hog-badges");
+      ["8 Free Spins","Hard-Hat Houses","House Wild","98% RTP \u00B7 51/49 Odds"].forEach(function(t){
+        badges.appendChild(el("span","hog-badge",t));
+      });
+      sec.appendChild(badges);
+      var scene = el("div","hog-scene");
+      scene.innerHTML = hogSceneArt();
+      sec.appendChild(scene);
+      st.scene = scene;
+    }
     st.banner = el("div","bonus-banner","");
     sec.appendChild(st.banner);
+    if (cfg.id === "hog"){
+      var street = el("div","hog-street");
+      var shead = el("div","hog-street-head");
+      shead.appendChild(el("span","hog-street-title","\uD83C\uDFE0 Hog Street"));
+      st.streetStatus = el("span","hog-street-status","");
+      shead.appendChild(st.streetStatus);
+      street.appendChild(shead);
+      var plots = el("div","hog-plots");
+      st.plots = HOG_STAGES.map(function(label, i){
+        var plot = el("div","hog-plot");
+        plot.innerHTML = hogHouseArt(i + 1, false);
+        plot.appendChild(el("div","plot-label",label));
+        plots.appendChild(plot);
+        return plot;
+      });
+      street.appendChild(plots);
+      sec.appendChild(street);
+      st.street = street;
+    }
 
     var grid = el("div","grid5");
     grid.setAttribute("role","img");
@@ -1164,6 +1621,14 @@
       st.cells.push(cell);
       st.grid.push(pickSymbol(cfg));
       st.values.push(0);
+    }
+    if (cfg.id === "hog"){
+      st.paylines = document.createElementNS("http://www.w3.org/2000/svg","svg");
+      st.paylines.setAttribute("class","hog-paylines");
+      st.paylines.setAttribute("viewBox","0 0 500 300");
+      st.paylines.setAttribute("preserveAspectRatio","none");
+      st.paylines.setAttribute("aria-hidden","true");
+      grid.appendChild(st.paylines);
     }
     sec.appendChild(grid);
 
@@ -1205,15 +1670,115 @@
     });
     sec.appendChild(bets);
 
-    var actions = el("div","actions");
     st.spinBtn = el("button","spin","SPIN");
     st.spinBtn.type = "button";
     st.spinBtn.addEventListener("click", function(){
+      if (cfg.id === "hog" && st.autoLeft > 0){ stopAuto(st); return; }
       if (st.hold) holdRespin(st);
       else doSpin(st, false);
     });
-    actions.appendChild(st.spinBtn);
-    sec.appendChild(actions);
+    if (cfg.id === "hog"){
+      /* The familiar top-slot control deck: info & sound on the left,
+         bet -/+ , Max Bet, Auto and Turbo in the middle, and the big
+         round SPIN button bottom-right. */
+      st.spinBtn.classList.add("round-spin");
+      st.spinBtn.setAttribute("aria-label","Spin");
+      var deck = el("div","hog-deck");
+      var deckLeft = el("div","deck-left");
+      st.infoBtn = el("button","deck-round","i");
+      st.infoBtn.type = "button";
+      st.infoBtn.setAttribute("aria-label","Pay table and game info");
+      st.infoBtn.addEventListener("click", function(){
+        if (st.details){
+          st.details.open = !st.details.open;
+          if (st.details.open) st.details.scrollIntoView({ behavior:"smooth", block:"nearest" });
+        }
+        beep(660, 0, 0.08, 0.07);
+      });
+      st.soundBtn = el("button","deck-round","\u266B");
+      st.soundBtn.type = "button";
+      st.soundBtn.setAttribute("aria-label","Sound on or off");
+      st.soundBtn.setAttribute("aria-pressed","true");
+      st.soundBtn.addEventListener("click", function(){
+        newSoundOn = !newSoundOn;
+        st.soundBtn.textContent = newSoundOn ? "\u266B" : "\u2715";
+        st.soundBtn.setAttribute("aria-pressed", newSoundOn ? "true" : "false");
+        if (newSoundOn) beep(784, 0, 0.12, 0.09);
+      });
+      deckLeft.appendChild(st.infoBtn);
+      deckLeft.appendChild(st.soundBtn);
+      deck.appendChild(deckLeft);
+
+      var deckMid = el("div","deck-mid");
+      var betBox = el("div","deck-bet");
+      st.betMinus = el("button","bet-step","\u2212");
+      st.betMinus.type = "button";
+      st.betMinus.setAttribute("aria-label","Lower bet");
+      var readout = el("div","bet-readout");
+      readout.appendChild(el("span","k","Bet"));
+      st.betReadout = el("span","v",fmt(st.bet));
+      readout.appendChild(st.betReadout);
+      st.betPlus = el("button","bet-step","+");
+      st.betPlus.type = "button";
+      st.betPlus.setAttribute("aria-label","Raise bet");
+      function stepBet(dir){
+        if (st.spinning || st.inBonus || st.autoLeft > 0) return;
+        var idx = BETS.indexOf(st.bet);
+        idx = Math.max(0, Math.min(BETS.length - 1, idx + dir));
+        setBet(st, BETS[idx]);
+      }
+      st.betMinus.addEventListener("click", function(){ stepBet(-1); });
+      st.betPlus.addEventListener("click", function(){ stepBet(1); });
+      betBox.appendChild(st.betMinus);
+      betBox.appendChild(readout);
+      betBox.appendChild(st.betPlus);
+      deckMid.appendChild(betBox);
+
+      st.maxBetBtn = el("button","deck-pill","MAX BET");
+      st.maxBetBtn.type = "button";
+      st.maxBetBtn.addEventListener("click", function(){
+        if (st.spinning || st.inBonus || st.autoLeft > 0) return;
+        setBet(st, BETS[BETS.length - 1]);
+      });
+      deckMid.appendChild(st.maxBetBtn);
+
+      st.autoBtn = el("button","deck-pill","AUTO \u00D725");
+      st.autoBtn.type = "button";
+      st.autoBtn.setAttribute("aria-pressed","false");
+      st.autoBtn.setAttribute("aria-label","Auto spin 25 times");
+      st.autoBtn.addEventListener("click", function(){
+        if (st.autoLeft > 0){ stopAuto(st); return; }
+        if (st.spinning || st.inBonus) return;
+        if (wallet < st.bet){
+          say(st, "Not enough in the Room Wallet for that bet \u2014 grab 1,000 free coins up top, or lower your bet.");
+          beep(196, 0, 0.25, 0.08);
+          return;
+        }
+        st.autoLeft = 24;
+        st.autoToken++;
+        setControls(st);
+        doSpin(st, false);
+      });
+      deckMid.appendChild(st.autoBtn);
+
+      st.turboBtn = el("button","deck-pill","TURBO");
+      st.turboBtn.type = "button";
+      st.turboBtn.setAttribute("aria-pressed","false");
+      st.turboBtn.setAttribute("aria-label","Turbo quick spin on or off");
+      st.turboBtn.addEventListener("click", function(){
+        st.turbo = !st.turbo;
+        st.turboBtn.setAttribute("aria-pressed", st.turbo ? "true" : "false");
+        beep(st.turbo ? 880 : 520, 0, 0.09, 0.08);
+      });
+      deckMid.appendChild(st.turboBtn);
+      deck.appendChild(deckMid);
+      deck.appendChild(st.spinBtn);
+      sec.appendChild(deck);
+    } else {
+      var actions = el("div","actions");
+      actions.appendChild(st.spinBtn);
+      sec.appendChild(actions);
+    }
 
     var details = el("details","paydetails");
     details.appendChild(el("summary","","Pay table & bonus \u2014 how " + cfg.name + " pays"));
@@ -1221,8 +1786,17 @@
     table.setAttribute("aria-label",cfg.name + " payouts, multiplied by your bet");
     cfg.symbols.forEach(function(sym){
       var tr = el("tr");
-      tr.appendChild(el("td","",sym.emo + " " + sym.name));
-      var payText = sym.pay ? ("3: \u00D7" + sym.pay[0] + "   4: \u00D7" + sym.pay[1] + "   5: \u00D7" + sym.pay[2])
+      var nameCell = el("td","");
+      if (cfg.id === "hog" && HOG_ART[sym.id]){
+        var mini = el("span","mini-art");
+        mini.innerHTML = HOG_ART[sym.id];
+        nameCell.appendChild(mini);
+        nameCell.appendChild(document.createTextNode(sym.name));
+      } else {
+        nameCell.textContent = sym.emo + " " + sym.name;
+      }
+      tr.appendChild(nameCell);
+      var payText = sym.pay ? ("3: " + sym.pay[0] + "   4: " + sym.pay[1] + "   5: " + sym.pay[2])
         : sym.scatter ? "3+ anywhere: BONUS"
         : sym.coin ? "6+ anywhere: HOLD & SPIN" : "";
       tr.appendChild(el("td","",payText));
@@ -1230,21 +1804,40 @@
     });
     details.appendChild(table);
     details.appendChild(el("p","",cfg.bonusText));
-    details.appendChild(el("p","","10 pay lines, left to right, 3 or more in a row. The wild stands in for every paying symbol. Wins are play-money coins from the shared Room Wallet \u2014 no real money, ever."));
+    details.appendChild(el("p","","10 pay lines, left to right, 3 or more in a row. Line pays above are multiples of your line bet (your total bet \u00F7 10 lines). The wild stands in for every paying symbol."));
+    details.appendChild(el("p","","Odds: 98% return to player (98% RTP) \u2014 over time, 98 of every 100 coins wagered come back as wins and the house keeps 2. That\u2019s the 51/49 split: house 51, players 49. Wins are play-money coins from the shared Room Wallet \u2014 no real money, ever."));
     sec.appendChild(details);
+    st.details = details;
+    if (cfg.id === "hog"){
+      st.winOverlay = el("div","hog-win-overlay");
+      st.winWord = el("div","win-word","");
+      st.winAmount = el("div","win-amount","");
+      st.winSub = el("div","win-sub","");
+      st.winOverlay.appendChild(st.winWord);
+      st.winOverlay.appendChild(st.winAmount);
+      st.winOverlay.appendChild(st.winSub);
+      sec.appendChild(st.winOverlay);
+    }
 
     document.getElementById("newGames").appendChild(sec);
     st.section = sec;
     drawGrid(st);
     updateMeters(st);
+    if (cfg.id === "hog") updateHogStreet(st);
     return st;
   }
 
   function drawCell(st, i){
     var sym = st.grid[i], cell = st.cells[i];
     var emo = cell.querySelector(".emo");
-    emo.textContent = sym.emo;
-    emo.className = "emo" + (sym.id === "lucky88" ? " eighty8" : "");
+    if (st.cfg.id === "hog" && HOG_ART[sym.id]){
+      emo.innerHTML = HOG_ART[sym.id];
+      emo.className = "emo hog-art";
+      cell.setAttribute("data-sym", sym.id);
+    } else {
+      emo.textContent = sym.emo;
+      emo.className = "emo" + (sym.id === "lucky88" ? " eighty8" : "");
+    }
     cell.querySelector(".sname").textContent = sym.name;
     var old = cell.querySelector(".val");
     if (old) old.remove();
@@ -1258,6 +1851,15 @@
     st.meter_wallet.textContent = fmt(wallet);
     st.meter_bet.textContent = fmt(st.bet);
     st.meter_win.textContent = fmt(st.lastWin);
+    if (st.betReadout) st.betReadout.textContent = fmt(st.bet);
+  }
+  function setBet(st, amount){
+    st.bet = amount;
+    st.chips.forEach(function(c){
+      c.setAttribute("aria-pressed", c.textContent === fmt(amount) ? "true" : "false");
+    });
+    updateMeters(st);
+    beep(660, 0, 0.08, 0.07);
   }
   function updateAllMeters(){
     Object.keys(states).forEach(function(k){ updateMeters(states[k]); });
@@ -1277,10 +1879,139 @@
     st.spinBtn.textContent = st.hold ? "RESPIN (" + st.hold.respins + " left)"
       : st.inBonus ? "FREE SPINS\u2026" : "SPIN";
     st.chips.forEach(function(c){ c.disabled = busy || !!st.hold; });
+    if (st.cfg.id === "hog"){
+      st.section.classList.toggle("bonus-mode", !!st.inBonus);
+      var autoOn = st.autoLeft > 0;
+      if (autoOn && !st.inBonus){
+        st.spinBtn.disabled = false;
+        st.spinBtn.textContent = "STOP";
+      }
+      if (st.autoBtn){
+        st.autoBtn.textContent = autoOn ? "AUTO " + (st.autoLeft + 1) + " LEFT" : "AUTO \u00D725";
+        st.autoBtn.setAttribute("aria-pressed", autoOn ? "true" : "false");
+        st.autoBtn.disabled = st.inBonus;
+      }
+      [st.betMinus, st.betPlus, st.maxBetBtn].forEach(function(b){
+        if (b) b.disabled = busy || autoOn;
+      });
+    }
+  }
+  function stopAuto(st){
+    st.autoLeft = 0;
+    st.autoToken++;
+    setControls(st);
+    if (!st.spinning && !st.inBonus) say(st, "Auto spin stopped. Hit SPIN whenever you\u2019re ready.");
+  }
+  function maybeAuto(st){
+    if (st.cfg.id !== "hog" || st.autoLeft <= 0 || st.inBonus || st.spinning) return;
+    if (wallet < st.bet){
+      st.autoLeft = 0;
+      say(st, "Auto spin stopped \u2014 the Room Wallet needs a top-up. Hit +1,000 Free Coins up top.");
+      setControls(st);
+      return;
+    }
+    st.autoLeft--;
+    var token = st.autoToken;
+    setControls(st);
+    setTimeout(function(){
+      if (token === st.autoToken && !st.spinning && !st.inBonus) doSpin(st, false);
+    }, st.turbo ? 320 : 850);
+  }
+
+  /* Hog Street tracker + celebrations */
+  function updateHogStreet(st){
+    if (!st.plots) return;
+    var builtCount = st.houses > 0 ? ((st.houses - 1) % 5) + 1 : 0;
+    var grew = builtCount > st.streetShown && st.streetShown >= 0;
+    st.plots.forEach(function(plot, i){
+      var built = i < builtCount;
+      plot.classList.toggle("built", built);
+      plot.classList.toggle("next", st.inBonus && i === builtCount % 5);
+      var label = plot.querySelector(".plot-label");
+      plot.innerHTML = hogHouseArt(i + 1, built);
+      plot.appendChild(label);
+      if (grew && i === builtCount - 1){
+        plot.classList.remove("just-built");
+        void plot.offsetWidth;
+        plot.classList.add("just-built");
+      }
+    });
+    st.streetShown = builtCount;
+    if (st.inBonus){
+      var nextName = HOG_STAGES[builtCount % 5];
+      st.streetStatus.textContent = st.houses + " house" + (st.houses === 1 ? "" : "s") +
+        " built \u00B7 next up: " + nextName + " \u00B7 finish the street for +" + fmt(2 * st.bet);
+    } else if (st.houses > 0){
+      st.streetStatus.textContent = "Last bonus built " + st.houses + " houses on Hog Street.";
+    } else {
+      st.streetStatus.textContent = "Blue hard hats in free spins build: straw \u2192 wood \u2192 blue brick \u2192 deluxe \u2192 mansion.";
+    }
+  }
+  function showHogWin(st, word, amount, sub){
+    if (!st.winOverlay) return;
+    if (st.winTimer) clearTimeout(st.winTimer);
+    if (st.winCountTimer) clearInterval(st.winCountTimer);
+    st.winWord.textContent = word;
+    st.winSub.textContent = sub || "";
+    st.winOverlay.classList.add("show");
+    var shown = 0, steps = 24, step = 0;
+    st.winAmount.textContent = amount > 0 ? "+0" : "";
+    if (amount > 0){
+      st.winCountTimer = setInterval(function(){
+        step++;
+        shown = Math.round(amount * Math.min(1, step / steps));
+        st.winAmount.textContent = "+" + fmt(shown);
+        if (step >= steps) clearInterval(st.winCountTimer);
+      }, 45);
+    }
+    st.winTimer = setTimeout(function(){ st.winOverlay.classList.remove("show"); }, 2600);
+  }
+  function flyHats(st, hatCells){
+    if (!st.street || !hatCells.length) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var target = st.street.getBoundingClientRect();
+    hatCells.forEach(function(cell, n){
+      var r = cell.getBoundingClientRect();
+      var fly = el("div","fly-hat");
+      fly.innerHTML = HOG_ART.hat;
+      fly.style.left = (r.left + r.width/2 - 28) + "px";
+      fly.style.top = (r.top + r.height/2 - 28) + "px";
+      document.body.appendChild(fly);
+      var dx = target.left + target.width/2 - (r.left + r.width/2);
+      var dy = target.top + target.height/2 - (r.top + r.height/2);
+      if (fly.animate){
+        fly.animate([
+          { transform:"translate(0,0) scale(1) rotate(0deg)", opacity:1 },
+          { transform:"translate(" + dx*0.55 + "px," + (dy*0.55 - 70) + "px) scale(1.15) rotate(-14deg)", opacity:1, offset:.55 },
+          { transform:"translate(" + dx + "px," + dy + "px) scale(.45) rotate(10deg)", opacity:.9 }
+        ], { duration:780, delay:n*130, easing:"cubic-bezier(.3,.7,.4,1)", fill:"forwards" });
+      }
+      setTimeout(function(){ fly.remove(); }, 950 + n*130);
+    });
+  }
+  function drawPaylines(st, lineHits){
+    if (!st.paylines) return;
+    var NS = "http://www.w3.org/2000/svg";
+    while (st.paylines.firstChild) st.paylines.removeChild(st.paylines.firstChild);
+    (lineHits || []).forEach(function(hit){
+      var pts = [];
+      for (var col = 0; col < hit.count; col++){
+        pts.push(((col + .5) * 100) + "," + ((hit.line[col] + .5) * 100));
+      }
+      var pl = document.createElementNS(NS,"polyline");
+      pl.setAttribute("points", pts.join(" "));
+      st.paylines.appendChild(pl);
+      pts.forEach(function(pt){
+        var xy = pt.split(",");
+        var c = document.createElementNS(NS,"circle");
+        c.setAttribute("cx", xy[0]); c.setAttribute("cy", xy[1]); c.setAttribute("r","9");
+        st.paylines.appendChild(c);
+      });
+    });
   }
 
   function evaluateLines(st){
-    var win = 0, marked = {}, hits = [];
+    var win = 0, marked = {}, hits = [], lineHits = [];
     LINES.forEach(function(line){
       var syms = line.map(function(row, col){ return st.grid[row*5 + col]; });
       var target = null;
@@ -1293,13 +2024,14 @@
         else break;
       }
       if (count >= 3){
-        var amt = st.bet * target.pay[count - 3];
+        var amt = Math.round(st.bet / 10 * target.pay[count - 3]);
         win += amt;
         hits.push(count + " " + target.name + " +" + fmt(amt));
+        lineHits.push({ line:line, count:count });
         for (var k = 0; k < count; k++) marked[line[k]*5 + k] = true;
       }
     });
-    return { win:win, marked:marked, hits:hits };
+    return { win:win, marked:marked, hits:hits, lineHits:lineHits };
   }
 
   function doSpin(st, isFree){
@@ -1321,7 +2053,8 @@
     st.lastWin = 0;
     updateAllMeters();
     setControls(st);
-    st.cells.forEach(function(c){ c.classList.remove("win","locked","dim"); });
+    st.cells.forEach(function(c){ c.classList.remove("win","locked","dim","anticipation"); });
+    if (cfg.id === "hog") drawPaylines(st, []);
     if (st.inBonus){
       setBanner(st, "\u2B50 BONUS \u2014 " + (st.freeLeft + 1) + " free spin" + (st.freeLeft ? "s" : "") +
         " to go \u00B7 bonus won so far: " + fmt(st.bonusWin));
@@ -1344,15 +2077,33 @@
       return setInterval(function(){
         var s = pickSymbol(cfg);
         var emo = cell.querySelector(".emo");
-        emo.textContent = s.emo;
-        emo.className = "emo" + (s.id === "lucky88" ? " eighty8" : "");
+        if (cfg.id === "hog" && HOG_ART[s.id]){
+          emo.innerHTML = HOG_ART[s.id];
+          emo.className = "emo hog-art";
+          cell.setAttribute("data-sym", s.id);
+        } else {
+          emo.textContent = s.emo;
+          emo.className = "emo" + (s.id === "lucky88" ? " eighty8" : "");
+        }
         cell.querySelector(".sname").textContent = s.name;
-      }, 75);
+      }, st.turbo ? 55 : 75);
     });
 
+    /* Anticipation: two saws in the first three reels and the last
+       two reels hang in the air a little longer, glowing blue. */
+    var earlySaws = 0;
+    if (cfg.id === "hog"){
+      for (var ec = 0; ec < 3; ec++)
+        for (var er = 0; er < 3; er++)
+          if (finalGrid[er*5 + ec].scatter) earlySaws++;
+    }
+    var anticipate = cfg.id === "hog" && earlySaws >= 2;
     for (var col = 0; col < 5; col++){
       (function(col){
+        var delay = st.turbo ? 190 + col*85 : 450 + col*210;
+        if (anticipate && col >= 3) delay += st.turbo ? 260 : 620;
         setTimeout(function(){
+          var sawLanded = false;
           for (var row = 0; row < 3; row++){
             var idx = row*5 + col;
             clearInterval(cyclers[idx]);
@@ -1360,10 +2111,19 @@
             st.values[idx] = finalValues[idx];
             st.cells[idx].classList.remove("spinning");
             drawCell(st, idx);
+            if (finalGrid[idx].scatter) sawLanded = true;
           }
-          beep(180, 0, 0.09, 0.1);
+          beep(170 + col*35, 0, 0.09, 0.1);
+          if (cfg.id === "hog" && sawLanded){ beep(1047, 0.02, 0.22, 0.11); beep(1319, 0.12, 0.26, 0.1); }
+          if (anticipate && col === 2){
+            for (var ac = 3; ac < 5; ac++)
+              for (var ar = 0; ar < 3; ar++)
+                st.cells[ar*5 + ac].classList.add("anticipation");
+            say(st, "Two saws! One more anywhere and the free spins are yours\u2026", "big");
+            beep(659, 0, 0.16, 0.1); beep(784, 0.13, 0.16, 0.1); beep(988, 0.26, 0.2, 0.1);
+          }
           if (col === 4) finishSpin(st, isFree);
-        }, 420 + col*200);
+        }, delay);
       })(col);
     }
   }
@@ -1374,19 +2134,29 @@
     var win = result.win;
     var notes = result.hits.slice();
     Object.keys(result.marked).forEach(function(idx){ st.cells[idx].classList.add("win"); });
+    st.cells.forEach(function(c){ c.classList.remove("anticipation"); });
+    if (cfg.id === "hog") drawPaylines(st, result.lineHits);
 
     var scatterCount = st.grid.filter(function(s){ return s.scatter; }).length;
     var triggered = false;
 
     if (cfg.id === "hog" && isFree){
-      var hats = st.grid.filter(function(s){ return s.id === "hat"; }).length;
+      var hatCells = st.cells.filter(function(c, i){ return st.grid[i].id === "hat"; });
+      var hats = hatCells.length;
       if (hats > 0){
         var before = Math.floor(st.houses / 5);
         st.houses += hats;
         var built = Math.floor(st.houses / 5) - before;
-        win += hats * st.bet + built * 10 * st.bet;
-        notes.push(hats + " hard hat" + (hats > 1 ? "s" : "") + " +" + fmt(hats * st.bet) +
-          " (" + st.houses + " houses built" + (built ? ", street complete +" + fmt(built * 10 * st.bet) : "") + ")");
+        var hatPay = Math.round(hats * st.bet * 0.25) + built * 2 * st.bet;
+        win += hatPay;
+        notes.push(hats + " hard hat" + (hats > 1 ? "s" : "") + " +" + fmt(hatPay) +
+          " (" + st.houses + " houses built" + (built ? ", STREET COMPLETE +" + fmt(built * 2 * st.bet) : "") + ")");
+        flyHats(st, hatCells);
+        for (var h = 0; h < Math.min(hats, 5); h++) beep(240, 0.35 + h*0.16, 0.07, 0.13);
+        setTimeout(function(){ updateHogStreet(st); }, 620);
+        if (built) setTimeout(function(){
+          showHogWin(st, "STREET COMPLETE!", built * 2 * st.bet, "The mansion is up \u2014 the wolf can huff all he wants.");
+        }, 900);
       }
     }
     if (cfg.id === "fish" && isFree){
@@ -1394,24 +2164,25 @@
       var fishTotal = 0;
       st.grid.forEach(function(s, i){ if (s.fish) fishTotal += st.values[i]; });
       if (anglers > 0 && fishTotal > 0){
-        var collected = anglers * fishTotal * st.bet;
+        var collected = Math.round(anglers * fishTotal * st.bet);
         win += collected;
         notes.push("Angler collected the fish +" + fmt(collected));
       } else if (fishTotal > 0){
-        notes.push("Fish worth \u00D7" + fishTotal + " swam away \u2014 no angler");
+        notes.push("Fish worth \u00D7" + (Math.round(fishTotal * 10) / 10) + " swam away \u2014 no angler");
       }
     }
 
     if (cfg.bonusType === "freespins" && scatterCount >= 3){
       triggered = true;
       if (st.inBonus){
-        st.freeLeft += 5;
-        notes.push(scatterCount + " scatters \u2014 +5 free spins!");
+        st.freeLeft += cfg.retrigger || 5;
+        notes.push(scatterCount + " scatters \u2014 +" + (cfg.retrigger || 5) + " free spins!");
       } else {
         st.inBonus = true;
         st.freeLeft = cfg.freeCount;
         st.bonusWin = 0;
         st.houses = 0;
+        st.streetShown = -1;
         notes.push(scatterCount + " scatters \u2014 " + cfg.freeCount + " FREE SPINS!");
       }
     }
@@ -1427,6 +2198,18 @@
 
     if (win >= st.bet * 10){ sndWin(true); coinRain(28); }
     else if (win > 0){ sndWin(false); if (win >= st.bet * 3) coinRain(10); }
+    if (cfg.id === "hog"){
+      if (triggered && st.inBonus && !isFree){
+        [523,659,784,1047,1319].forEach(function(f, i){ beep(f, i*0.13, 0.3, 0.12); });
+        showHogWin(st, cfg.freeCount + " FREE SPINS!", win,
+          "Blue hard hats build Hog Street \u2014 straw to mansion.");
+        updateHogStreet(st);
+      } else if (win >= st.bet * 15){
+        showHogWin(st, "MEGA WIN!", win, "The pigs are dancing on Hog Street!");
+      } else if (win >= st.bet * 5){
+        showHogWin(st, "BIG WIN!", win, "");
+      }
+    }
 
     if (startHold){
       st.hold = { respins:3, locked:st.grid.map(function(s){ return !!s.coin; }) };
@@ -1462,18 +2245,25 @@
       setBanner(st, "\u2B50 BONUS \u2014 " + st.freeLeft + " free spin" + (st.freeLeft > 1 ? "s" : "") +
         " left \u00B7 bonus won so far: " + fmt(st.bonusWin));
       setControls(st);
-      setTimeout(function(){ doSpin(st, true); }, 1150);
+      setTimeout(function(){ doSpin(st, true); }, st.turbo ? 620 : 1250);
     } else if (st.inBonus){
       st.inBonus = false;
       setBanner(st, "");
       say(st, "Bonus over \u2014 you won " + fmt(st.bonusWin) + " coins in the free spins! " +
           (notes.length ? "(" + notes.join(" \u00B7 ") + ")" : ""), "big");
       if (st.bonusWin >= st.bet * 10) coinRain(30);
+      if (cfg.id === "hog"){
+        updateHogStreet(st);
+        if (st.bonusWin >= st.bet * 10)
+          showHogWin(st, "BONUS WIN!", st.bonusWin, st.houses + " houses built on Hog Street.");
+      }
       setControls(st);
+      maybeAuto(st);
     } else {
       setControls(st);
+      maybeAuto(st);
     }
-    if (wallet < BETS[0] && !st.inBonus){
+    if (wallet < BETS[0] && !st.inBonus && st.autoLeft <= 0){
       say(st, "The Room Wallet is empty \u2014 hit +1,000 Free Coins up top and keep playing. It's all play-money here.");
     }
   }
@@ -1500,7 +2290,7 @@
       var newCoins = 0;
       empty.forEach(function(idx){
         st.cells[idx].classList.remove("spinning");
-        if (Math.random() < 0.2){
+        if (Math.random() < 0.06){
           var coinSym = st.cfg.symbols.filter(function(s){ return s.coin; })[0];
           st.grid[idx] = coinSym;
           st.values[idx] = coinValue();
@@ -1522,7 +2312,7 @@
       if (lockedCount === 15 || st.hold.respins <= 0){
         var total = 0;
         st.values.forEach(function(v){ total += v; });
-        var prize = total * st.bet;
+        var prize = Math.round(total * st.bet);
         var grand = lockedCount === 15;
         if (grand) prize += 100 * st.bet;
         wallet += prize;
@@ -1531,7 +2321,7 @@
         setBanner(st, "");
         st.cells.forEach(function(c){ c.classList.remove("dim"); });
         say(st, (grand ? "FULL SCREEN OF COINS \u2014 GRAND PRIZE! " : "Hold & Spin over \u2014 ") +
-            lockedCount + " coins worth \u00D7" + total +
+            lockedCount + " coins worth \u00D7" + (Math.round(total * 10) / 10) +
             (grand ? " plus the 100\u00D7 grand prize" : "") +
             " = +" + fmt(prize) + " coins!", "big");
         sndWin(true); coinRain(grand ? 60 : 30);
@@ -1551,7 +2341,7 @@
 
   function openPots(st){
     st.pickPending = true;
-    var prizes = [10,25,50,88].sort(function(){ return Math.random() - 0.5; }).slice(0,3);
+    var prizes = [5,10,20,40].sort(function(){ return Math.random() - 0.5; }).slice(0,3);
     st.pots.innerHTML = "";
     prizes.forEach(function(mult){
       var b = el("button","pot-btn","\uD83C\uDFFA");
@@ -1571,8 +2361,8 @@
           if (other === b) other.style.borderColor = "#38bdf8";
         });
         say(st, "Your pot held \u00D7" + mult + " \u2014 +" + fmt(prize) + " coins!" +
-            (mult === 88 ? " LUCKY 88 \u2014 the big one!" : ""), "big");
-        sndWin(true); coinRain(mult >= 50 ? 40 : 18);
+            (mult === 40 ? " \u2014 the big pot!" : ""), "big");
+        sndWin(true); coinRain(mult >= 20 ? 40 : 18);
         updateAllMeters();
         setControls(st);
         setTimeout(function(){ st.pots.classList.remove("show"); }, 3200);
@@ -1611,6 +2401,15 @@
       showGame(b.getAttribute("data-game"), true);
       beep(660, 0, 0.08, 0.07);
     });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.code !== "Space") return;
+    if (/BUTTON|INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    var hog = states.hog;
+    if (!hog || hog.section.hidden) return;
+    e.preventDefault();
+    if (hog.autoLeft > 0) stopAuto(hog);
+    else doSpin(hog, false);
   });
   showGame("hog", false);
 })();
