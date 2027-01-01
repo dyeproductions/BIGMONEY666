@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="BigMoney666.com — a free-to-play, play-money 777 slot machine. No real money, ever." />
+<link rel="icon" href="data:," />
+<title>BigMoney666.com — Free Play 777 Slots</title>
+<!--
+  BigMoney666.com
+  Original code, written from scratch. Free-to-play, play-money only.
+  No real money is wagered, won, or paid out. Open source — share it freely.
+  This whole game is this one file: save it, open it in a browser, it plays.
+-->
+<style>
+  :root{
+    --bg:#12060a;
+    --bg2:#1d0a10;
+    --cabinet:#2a0e16;
+    --cabinet-edge:#4a1420;
+    --gold:#f5c542;
+    --gold-soft:#ffd97a;
+    --red:#e0233c;
+    --red-hot:#ff3b57;
+    --cream:#fff3d6;
+    --muted:#d8a7ae;
+    --reel-bg:#fff8e7;
+    --ink:#2a0e16;
+    --green:#3ddc84;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(1100px 500px at 50% -10%, rgba(224,35,60,.35), transparent 60%),
+      radial-gradient(800px 420px at 85% 110%, rgba(245,197,66,.14), transparent 60%),
+      linear-gradient(180deg, var(--bg2), var(--bg) 55%);
+    color:var(--cream);
+    font-family:"Trebuchet MS","Segoe UI",Verdana,system-ui,sans-serif;
+    padding:20px 14px max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button{min-height:44px;font-family:inherit;cursor:pointer}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .wrap{max-width:880px;margin:0 auto}
+
+  /* ---------- Marquee sign ---------- */
+  .sign{text-align:center;margin:6px 0 4px}
+  .sign .name{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:900;
+    font-size:clamp(38px,9vw,76px);
+    letter-spacing:.5px;
+    line-height:1.02;
+    color:var(--gold);
+    text-shadow:0 0 18px rgba(245,197,66,.55),0 0 46px rgba(224,35,60,.65),0 3px 0 #7a4a00;
+  }
+  .sign .name .six{color:var(--red-hot);text-shadow:0 0 18px rgba(255,59,87,.8),0 0 52px rgba(224,35,60,.9),0 3px 0 #5c0a18}
+  .sign .tag{margin-top:6px;font-size:clamp(14px,3.4vw,19px);color:var(--cream);letter-spacing:2.5px;text-transform:uppercase}
+  .sign .free{
+    display:inline-block;margin-top:10px;padding:6px 16px;border:2px solid var(--gold);border-radius:999px;
+    color:var(--gold-soft);font-weight:700;font-size:14px;letter-spacing:1px;background:rgba(0,0,0,.35)
+  }
+
+  /* ---------- Cabinet ---------- */
+  .cabinet{
+    position:relative;margin:22px auto 0;max-width:680px;
+    background:linear-gradient(180deg,#38121e,var(--cabinet) 30%,#200a11);
+    border:3px solid var(--cabinet-edge);border-radius:26px;
+    box-shadow:0 24px 60px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,217,122,.25);
+    padding:26px 20px 22px;
+  }
+  .bulbs{position:absolute;inset:8px;border-radius:20px;pointer-events:none}
+  .bulb{position:absolute;width:11px;height:11px;border-radius:50%;background:#5c3a10;box-shadow:inset 0 0 3px rgba(0,0,0,.6)}
+  .bulb.on{background:var(--gold-soft);box-shadow:0 0 12px 3px rgba(245,197,66,.85)}
+
+  .jackpot{text-align:center;margin-bottom:14px}
+  .jackpot .label{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--muted)}
+  .jackpot .amount{
+    font-family:"Courier New",ui-monospace,monospace;font-weight:900;
+    font-size:clamp(30px,7.5vw,46px);color:var(--gold);
+    text-shadow:0 0 16px rgba(245,197,66,.6);line-height:1.15
+  }
+  .jackpot .amount small{font-size:.45em;color:var(--gold-soft);letter-spacing:2px}
+
+  /* ---------- Reels ---------- */
+  .reels{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+    background:#0d0407;border:3px solid #571b2a;border-radius:18px;padding:14px;
+    box-shadow:inset 0 0 34px rgba(0,0,0,.85);
+  }
+  .reel{
+    position:relative;height:clamp(118px,30vw,168px);border-radius:12px;overflow:hidden;
+    background:linear-gradient(180deg,#d9c9a3,var(--reel-bg) 22%,var(--reel-bg) 78%,#d9c9a3);
+    box-shadow:inset 0 14px 18px rgba(90,60,0,.35), inset 0 -14px 18px rgba(90,60,0,.35);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .reel .sym{
+    font-family:Georgia,"Times New Roman",serif;font-weight:900;
+    font-size:clamp(44px,13vw,84px);line-height:1;color:var(--ink);
+    user-select:none;-webkit-user-select:none;
+  }
+  .reel .sym.seven{color:var(--red);text-shadow:0 2px 0 rgba(0,0,0,.18)}
+  .reel .sym.six{color:#161616;text-shadow:0 0 14px rgba(224,35,60,.75)}
+  .reel .sym.bar{font-size:clamp(26px,8vw,46px);letter-spacing:2px;background:var(--ink);color:var(--cream);padding:6px 12px;border-radius:8px}
+  .reel .sym.diamond{color:#1b7fa8}
+  .reel .sym.star{color:#d9930d}
+  .reel .sym.heart{color:var(--red)}
+  .reel .sym.spade{color:#222}
+  .reel .sym.wild{font-size:clamp(24px,7.5vw,42px);letter-spacing:1px;color:#7a1fa2;text-shadow:0 0 10px rgba(160,60,220,.5)}
+  .reel.spinning .sym{filter:blur(3px);transform:translateY(4px)}
+  .reel.win{box-shadow:inset 0 0 0 4px var(--gold),0 0 22px rgba(245,197,66,.8)}
+  .payline{height:0;border-top:2px dashed rgba(245,197,66,.0);margin:0}
+
+  .message{
+    min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:clamp(18px,4.6vw,25px);font-weight:800;padding:10px 6px 2px;color:var(--cream)
+  }
+  .message.big{color:var(--gold);text-shadow:0 0 16px rgba(245,197,66,.7)}
+  .message.hell{color:var(--red-hot);text-shadow:0 0 18px rgba(255,59,87,.85)}
+
+  /* ---------- Meters & controls ---------- */
+  .meters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px}
+  .meter{background:rgba(0,0,0,.45);border:1.5px solid #571b2a;border-radius:12px;padding:8px 6px;text-align:center}
+  .meter .k{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
+  .meter .v{font-family:"Courier New",ui-monospace,monospace;font-weight:900;font-size:clamp(19px,5.4vw,27px);color:var(--gold-soft);line-height:1.25}
+  .meter .v.win-amt{color:var(--green)}
+
+  .bets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+  .bets .bets-label{width:100%;text-align:center;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+  .chip{
+    border:2px solid var(--gold);background:rgba(0,0,0,.4);color:var(--gold-soft);
+    border-radius:999px;padding:8px 18px;font-size:17px;font-weight:800;min-width:76px
+  }
+  .chip[aria-pressed="true"]{background:var(--gold);color:#3a2400;box-shadow:0 0 16px rgba(245,197,66,.65)}
+  .chip:disabled{opacity:.45;cursor:not-allowed}
+
+  .actions{display:flex;gap:12px;justify-content:center;align-items:stretch;margin-top:18px;flex-wrap:wrap}
+  .spin{
+    flex:1 1 240px;max-width:380px;border:none;border-radius:999px;padding:16px 30px;
+    font-size:clamp(24px,6vw,32px);font-weight:900;letter-spacing:3px;color:#fff;
+    background:linear-gradient(180deg,var(--red-hot),#a30f27);
+    box-shadow:0 8px 0 #5c0a18,0 16px 30px rgba(0,0,0,.55),0 0 26px rgba(224,35,60,.45);
+  }
+  .spin:active:not(:disabled){transform:translateY(5px);box-shadow:0 3px 0 #5c0a18,0 8px 18px rgba(0,0,0,.55)}
+  .spin:disabled{opacity:.55;cursor:wait}
+  .side-btn{
+    border:2px solid #7a2a3c;background:rgba(0,0,0,.4);color:var(--cream);
+    border-radius:999px;padding:12px 20px;font-size:16px;font-weight:700
+  }
+  .side-btn:disabled{opacity:.45;cursor:not-allowed}
+  .hint{text-align:center;color:var(--muted);font-size:14px;margin-top:12px}
+
+  /* ---------- Below the cabinet ---------- */
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:680px;margin:22px auto 0}
+  @media (max-width:600px){.panels{grid-template-columns:1fr}.meters{grid-template-columns:1fr 1fr 1fr}}
+  .panel{background:rgba(0,0,0,.38);border:1.5px solid #4a1420;border-radius:16px;padding:16px 18px}
+  .panel h2{margin:0 0 10px;font-size:17px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+  .panel table{width:100%;border-collapse:collapse;font-size:16px}
+  .panel td{padding:5px 2px;border-bottom:1px solid rgba(216,167,174,.18)}
+  .panel td:last-child{text-align:right;font-family:"Courier New",ui-monospace,monospace;font-weight:700;color:var(--gold-soft);white-space:nowrap}
+  .panel tr:last-child td{border-bottom:none}
+  .panel .combo{font-family:Georgia,serif;font-weight:900}
+  .panel .combo .r{color:var(--red-hot)}
+  .log{list-style:none;margin:0;padding:0;font-size:15px;color:var(--cream)}
+  .log li{padding:5px 2px;border-bottom:1px solid rgba(216,167,174,.18);display:flex;justify-content:space-between;gap:10px}
+  .log li:last-child{border-bottom:none}
+  .log .amt{font-family:"Courier New",ui-monospace,monospace;font-weight:700;white-space:nowrap}
+  .log .amt.pos{color:var(--green)}
+  .log .amt.neg{color:var(--muted)}
+  .log .empty{color:var(--muted);border-bottom:none}
+
+  footer{max-width:680px;margin:26px auto 8px;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.6}
+  footer .brand{color:var(--gold-soft);font-weight:800}
+
+  /* coin rain */
+  .coin{
+    position:fixed;top:-40px;width:26px;height:26px;border-radius:50%;z-index:50;pointer-events:none;
+    background:radial-gradient(circle at 35% 32%,#ffe9a8,var(--gold) 55%,#b8860b);
+    border:2px solid #8a6408;color:#7a4a00;font-weight:900;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{to{transform:translateY(112vh) rotate(560deg)}}
+  @media (prefers-reduced-motion:reduce){
+    .coin{display:none}
+    .reel.spinning .sym{filter:none;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="sign">
+    <div class="name">BigMoney<span class="six">666</span>.com</div>
+    <div class="tag">777 Slots &middot; Spin to Win</div>
+    <div><span class="free">FREE TO PLAY &middot; PLAY-MONEY ONLY &middot; NO REAL MONEY</span></div>
+  </header>
+
+  <main class="cabinet" aria-label="BigMoney666.com slot machine">
+    <div class="bulbs" id="bulbs" aria-hidden="true"></div>
+
+    <div class="jackpot">
+      <div class="label">666 Jackpot</div>
+      <div class="amount"><span id="jackpot">66,600</span> <small>COINS</small></div>
+    </div>
+
+    <div class="reels" role="img" aria-label="Slot reels" id="reelsBox">
+      <div class="reel" id="reel0"><span class="sym seven">7</span></div>
+      <div class="reel" id="reel1"><span class="sym six">6</span></div>
+      <div class="reel" id="reel2"><span class="sym seven">7</span></div>
+    </div>
+
+    <div class="message" id="message" aria-live="polite">Welcome to BigMoney666.com — place your bet and hit SPIN!</div>
+
+    <div class="meters">
+      <div class="meter"><div class="k">Coins</div><div class="v" id="balance">10,000</div></div>
+      <div class="meter"><div class="k">Bet</div><div class="v" id="betDisplay">50</div></div>
+      <div class="meter"><div class="k">Last Win</div><div class="v win-amt" id="lastWin">0</div></div>
+    </div>
+
+    <div class="bets" id="bets" role="group" aria-label="Choose your bet">
+      <div class="bets-label">Your Bet</div>
+    </div>
+
+    <div class="actions">
+      <button class="spin" id="spinBtn" type="button">SPIN</button>
+      <button class="side-btn" id="coinsBtn" type="button">+1,000 Free Coins</button>
+      <button class="side-btn" id="soundBtn" type="button" aria-pressed="true">Sound: On</button>
+    </div>
+    <div class="hint">Tip: press the space bar to spin. Three 6s take the whole jackpot.</div>
+  </main>
+
+  <section class="panels">
+    <div class="panel">
+      <h2>Pay Table</h2>
+      <table aria-label="Payouts, multiplied by your bet">
+        <tr><td class="combo"><span class="r">6 6 6</span></td><td>THE JACKPOT</td></tr>
+        <tr><td class="combo"><span class="r">7 7 7</span></td><td>bet &times; 77</td></tr>
+        <tr><td class="combo">WILD WILD WILD</td><td>bet &times; 50</td></tr>
+        <tr><td class="combo">&#9670; &#9670; &#9670;</td><td>bet &times; 40</td></tr>
+        <tr><td class="combo">BAR BAR BAR</td><td>bet &times; 25</td></tr>
+        <tr><td class="combo">&#9733; &#9733; &#9733;</td><td>bet &times; 15</td></tr>
+        <tr><td class="combo"><span class="r">&#9829; &#9829; &#9829;</span></td><td>bet &times; 10</td></tr>
+        <tr><td class="combo">&#9824; &#9824; &#9824;</td><td>bet &times; 8</td></tr>
+        <tr><td class="combo">Any two <span class="r">7</span>s</td><td>bet &times; 5</td></tr>
+        <tr><td class="combo">Any one <span class="r">&#9829;</span></td><td>bet &times; 1</td></tr>
+      </table>
+      <p style="margin:10px 0 0;color:var(--muted);font-size:14px">WILD stands in for any symbol except 6 — the jackpot has to be earned straight.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Recent Spins</h2>
+      <ul class="log" id="log"><li class="empty">No spins yet — your luck starts now.</li></ul>
+    </div>
+  </section>
+
+  <footer>
+    <span class="brand">BigMoney666.com</span> — a DYE Productions game room.<br>
+    Free to play with play-money coins. No real money is wagered, won, or paid out — ever.<br>
+    Original code, open source: save this one file and it plays anywhere.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Symbols: id, display text, css class, weight on each reel, 3-of-a-kind multiplier */
+  var SYMBOLS = [
+    { id:"seven",   text:"7",    cls:"seven",   weight:4,  pay:77 },
+    { id:"six",     text:"6",    cls:"six",     weight:2,  pay:0  },
+    { id:"wild",    text:"WILD", cls:"wild",    weight:3,  pay:50 },
+    { id:"diamond", text:"\u25C6", cls:"diamond", weight:5, pay:40 },
+    { id:"bar",     text:"BAR",  cls:"bar",     weight:6,  pay:25 },
+    { id:"star",    text:"\u2605", cls:"star",  weight:8,  pay:15 },
+    { id:"heart",   text:"\u2665", cls:"heart", weight:10, pay:10 },
+    { id:"spade",   text:"\u2660", cls:"spade", weight:12, pay:8  }
+  ];
+  var TOTAL_WEIGHT = SYMBOLS.reduce(function(s,x){ return s + x.weight; }, 0);
+  var BETS = [10, 25, 50, 100, 250, 500];
+
+  var balance = 10000;
+  var bet = 50;
+  var jackpot = 66600;
+  var spinning = false;
+  var soundOn = true;
+  var spinCount = 0;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var reels = [$("reel0"), $("reel1"), $("reel2")];
+  var messageEl = $("message");
+
+  function fmt(n){ return n.toLocaleString("en-US"); }
+
+  /* ---------- Marquee bulbs ---------- */
+  (function bulbs(){
+    var box = $("bulbs"), list = [], i;
+    var per = 14;
+    for (i = 0; i < per; i++){
+      var t = document.createElement("span"); t.className = "bulb";
+      t.style.left = (2 + i * (96 / (per - 1))) + "%"; t.style.top = "0"; box.appendChild(t); list.push(t);
+      var b = document.createElement("span"); b.className = "bulb";
+      b.style.left = (2 + i * (96 / (per - 1))) + "%"; b.style.bottom = "0"; box.appendChild(b); list.push(b);
+    }
+    var phase = 0;
+    setInterval(function(){
+      phase = 1 - phase;
+      list.forEach(function(el, idx){ el.classList.toggle("on", (idx % 2) === phase); });
+    }, 450);
+  })();
+
+  /* ---------- Sound (synthesized, no audio files) ---------- */
+  var audioCtx = null;
+  function tone(freq, start, dur, type, vol){
+    if (!soundOn) return;
+    try{
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      var t = audioCtx.currentTime + start;
+      g.gain.setValueAtTime(vol || 0.12, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    }catch(e){ /* sound is a bonus, never a blocker */ }
+  }
+  function sndSpin(){ tone(320,0,.12,"square",.05); tone(420,.09,.12,"square",.05); tone(540,.18,.14,"square",.05); }
+  function sndStop(){ tone(180,0,.09,"triangle",.14); }
+  function sndWin(big){
+    var notes = big ? [523,659,784,1047,784,1047,1319] : [523,659,784];
+    notes.forEach(function(f,i){ tone(f, i*0.11, .22, "triangle", .14); });
+  }
+  function sndJackpot(){
+    [392,523,659,784,1047,784,1047,1319,1568].forEach(function(f,i){ tone(f, i*0.13, .3, "square", .09); });
+    tone(98, 0, 1.4, "sawtooth", .05);
+  }
+
+  /* ---------- Game logic ---------- */
+  function pickSymbol(){
+    var r = Math.random() * TOTAL_WEIGHT;
+    for (var i = 0; i < SYMBOLS.length; i++){
+      r -= SYMBOLS[i].weight;
+      if (r < 0) return SYMBOLS[i];
+    }
+    return SYMBOLS[SYMBOLS.length - 1];
+  }
+  function byId(id){ for (var i=0;i<SYMBOLS.length;i++) if (SYMBOLS[i].id===id) return SYMBOLS[i]; return null; }
+
+  /* Returns {win, kind} — kind: "jackpot" | "big" | "win" | "none" */
+  function evaluate(result, betAmt){
+    var ids = result.map(function(s){ return s.id; });
+    if (ids[0] === "six" && ids[1] === "six" && ids[2] === "six"){
+      return { win: jackpot, kind: "jackpot", label: "6 6 6" };
+    }
+    /* three of a kind, WILD substituting (never for 6) */
+    var nonWild = ids.filter(function(id){ return id !== "wild"; });
+    if (nonWild.length === 0){
+      return { win: betAmt * byId("wild").pay, kind: "big", label: "WILD WILD WILD" };
+    }
+    var allSame = nonWild.every(function(id){ return id === nonWild[0]; });
+    if (allSame && nonWild[0] !== "six"){
+      var sym = byId(nonWild[0]);
+      return { win: betAmt * sym.pay, kind: sym.pay >= 25 ? "big" : "win",
+               label: sym.text + " " + sym.text + " " + sym.text };
+    }
+    var sevens = ids.filter(function(id){ return id === "seven" || id === "wild"; }).length;
+    var realSevens = ids.filter(function(id){ return id === "seven"; }).length;
+    if (realSevens >= 1 && sevens >= 2){
+      return { win: betAmt * 5, kind: "win", label: "Two 7s" };
+    }
+    if (ids.indexOf("heart") !== -1){
+      return { win: betAmt * 1, kind: "win", label: "Lucky heart" };
+    }
+    return { win: 0, kind: "none", label: result.map(function(s){ return s.text; }).join(" ") };
+  }
+
+  function setReel(i, sym){
+    var span = reels[i].querySelector(".sym");
+    span.textContent = sym.text;
+    span.className = "sym " + sym.cls;
+  }
+  function renderMeters(lastWin){
+    $("balance").textContent = fmt(balance);
+    $("betDisplay").textContent = fmt(bet);
+    $("jackpot").textContent = fmt(jackpot);
+    if (typeof lastWin === "number") $("lastWin").textContent = fmt(lastWin);
+  }
+  function say(text, cls){
+    messageEl.textContent = text;
+    messageEl.className = "message" + (cls ? " " + cls : "");
+  }
+  function addLog(label, net){
+    var log = $("log");
+    var empty = log.querySelector(".empty");
+    if (empty) empty.remove();
+    var li = document.createElement("li");
+    var left = document.createElement("span"); left.textContent = label;
+    var right = document.createElement("span");
+    right.className = "amt " + (net >= 0 ? "pos" : "neg");
+    right.textContent = (net >= 0 ? "+" : "") + fmt(net);
+    li.appendChild(left); li.appendChild(right);
+    log.insertBefore(li, log.firstChild);
+    while (log.children.length > 8) log.removeChild(log.lastChild);
+  }
+  function coinRain(count){
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (var i = 0; i < count; i++){
+      (function(i){
+        setTimeout(function(){
+          var c = document.createElement("div");
+          c.className = "coin"; c.textContent = "$";
+          c.style.left = (Math.random() * 96) + "vw";
+          c.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
+          document.body.appendChild(c);
+          setTimeout(function(){ c.remove(); }, 3600);
+        }, i * 55);
+      })(i);
+    }
+  }
+
+  /* ---------- Bet chips ---------- */
+  var betsBox = $("bets");
+  BETS.forEach(function(amount){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = fmt(amount);
+    b.setAttribute("aria-pressed", amount === bet ? "true" : "false");
+    b.addEventListener("click", function(){
+      if (spinning) return;
+      bet = amount;
+      betsBox.querySelectorAll(".chip").forEach(function(c){
+        c.setAttribute("aria-pressed", c === b ? "true" : "false");
+      });
+      renderMeters();
+      tone(660, 0, .08, "triangle", .08);
+    });
+    betsBox.appendChild(b);
+  });
+
+  /* ---------- Spin ---------- */
+  function spin(){
+    if (spinning) return;
+    if (balance < bet){
+      say("Out of coins for that bet — grab 1,000 free coins below, or lower your bet.", "");
+      tone(196, 0, .25, "sawtooth", .08);
+      return;
+    }
+    spinning = true;
+    spinCount++;
+    balance -= bet;
+    jackpot += Math.max(1, Math.round(bet * 0.1));
+    renderMeters(0);
+    $("spinBtn").disabled = true;
+    $("coinsBtn").disabled = true;
+    betsBox.querySelectorAll(".chip").forEach(function(c){ c.disabled = true; });
+    reels.forEach(function(r){ r.classList.remove("win"); r.classList.add("spinning"); });
+    say("Spinning… good luck!", "");
+    sndSpin();
+
+    var finalResult = [pickSymbol(), pickSymbol(), pickSymbol()];
+    var cyclers = reels.map(function(_, i){
+      return setInterval(function(){ setReel(i, pickSymbol()); }, 70);
+    });
+
+    [650, 1050, 1450].forEach(function(delay, i){
+      setTimeout(function(){
+        clearInterval(cyclers[i]);
+        setReel(i, finalResult[i]);
+        reels[i].classList.remove("spinning");
+        sndStop();
+        if (i === 2) finish(finalResult);
+      }, delay);
+    });
+  }
+
+  function finish(result){
+    var outcome = evaluate(result, bet);
+    var net = outcome.win - bet;
+    balance += outcome.win;
+
+    if (outcome.kind === "jackpot"){
+      reels.forEach(function(r){ r.classList.add("win"); });
+      say("6 6 6 — JACKPOT! You take " + fmt(outcome.win) + " coins from BigMoney666.com!", "hell");
+      sndJackpot(); coinRain(60);
+      jackpot = 66600;
+    } else if (outcome.kind === "big"){
+      reels.forEach(function(r){ r.classList.add("win"); });
+      say(outcome.label + " — BIG WIN! +" + fmt(outcome.win) + " coins!", "big");
+      sndWin(true); coinRain(30);
+    } else if (outcome.kind === "win" && outcome.win > bet){
+      say(outcome.label + " — you win " + fmt(outcome.win) + " coins!", "big");
+      sndWin(false); coinRain(12);
+    } else if (outcome.kind === "win"){
+      say(outcome.label + " — your " + fmt(outcome.win) + "-coin bet comes back to you.", "");
+      sndWin(false);
+    } else {
+      var near = result.filter(function(s){ return s.id === "six"; }).length === 2;
+      say(near ? "Two 6s! So close to the jackpot — spin again!"
+               : "No win that time. The next spin could be the one.", "");
+    }
+
+    addLog("#" + spinCount + "  " + result.map(function(s){ return s.text; }).join(" · "), net);
+    renderMeters(outcome.win);
+    spinning = false;
+    $("spinBtn").disabled = false;
+    $("coinsBtn").disabled = false;
+    betsBox.querySelectorAll(".chip").forEach(function(c){ c.disabled = false; });
+    if (balance < BETS[0]){
+      say("You're out of coins — hit +1,000 Free Coins and keep playing. It's all play-money here.", "");
+    }
+  }
+
+  $("spinBtn").addEventListener("click", spin);
+  $("coinsBtn").addEventListener("click", function(){
+    if (spinning) return;
+    balance += 1000;
+    renderMeters();
+    say("1,000 free play-money coins added. Go get that jackpot!", "big");
+    sndWin(false); coinRain(10);
+  });
+  $("soundBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.textContent = "Sound: " + (soundOn ? "On" : "Off");
+    this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    if (soundOn) tone(784, 0, .12, "triangle", .1);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.code === "Space" && !/BUTTON|INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+      e.preventDefault(); spin();
+    }
+  });
+
+  /* Jackpot slowly ticks up between spins, like the real cabinets. */
+  setInterval(function(){
+    if (!spinning){ jackpot += 1 + Math.floor(Math.random() * 4); renderMeters(); }
+  }, 4000);
+
+  renderMeters(0);
+})();
+</script>
+</body>
+</html>
