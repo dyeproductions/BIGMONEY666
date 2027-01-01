@@ -152,6 +152,28 @@
   .side-btn:disabled{opacity:.45;cursor:not-allowed}
   .hint{text-align:center;color:var(--muted);font-size:14px;margin-top:12px}
 
+  /* ---------- Beat deck ---------- */
+  .beat-deck{margin-top:20px;border-top:1px solid rgba(216,167,174,.25);padding-top:16px}
+  .beat-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .beat-title{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .music-btn{
+    border:2px solid #7a2a3c;background:rgba(0,0,0,.4);color:var(--cream);
+    border-radius:999px;padding:10px 22px;font-size:16px;font-weight:800
+  }
+  .music-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#3a2400;box-shadow:0 0 16px rgba(245,197,66,.55)}
+  .beat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  @media (max-width:600px){.beat-grid{grid-template-columns:1fr 1fr}}
+  .beat-btn{
+    text-align:left;border:2px solid #7a2a3c;background:rgba(0,0,0,.4);color:var(--cream);
+    border-radius:14px;padding:10px 12px;line-height:1.3
+  }
+  .beat-btn .num{font-family:"Courier New",ui-monospace,monospace;font-weight:900;color:var(--gold);font-size:13px;letter-spacing:1px}
+  .beat-btn .bname{display:block;font-weight:800;font-size:16px}
+  .beat-btn .bvibe{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .beat-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#3a2400;box-shadow:0 0 16px rgba(245,197,66,.55)}
+  .beat-btn[aria-pressed="true"] .num,.beat-btn[aria-pressed="true"] .bvibe{color:#6b4a00}
+  .beat-status{color:var(--muted);font-size:14px;margin-top:10px;text-align:center}
+
   /* ---------- Below the cabinet ---------- */
   .panels{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:680px;margin:22px auto 0}
   @media (max-width:600px){.panels{grid-template-columns:1fr}.meters{grid-template-columns:1fr 1fr 1fr}}
@@ -227,9 +249,19 @@
     <div class="actions">
       <button class="spin" id="spinBtn" type="button">SPIN</button>
       <button class="side-btn" id="coinsBtn" type="button">+1,000 Free Coins</button>
-      <button class="side-btn" id="soundBtn" type="button" aria-pressed="true">Sound: On</button>
+      <button class="side-btn" id="soundBtn" type="button" aria-pressed="true">Effects: On</button>
     </div>
-    <div class="hint">Tip: press the space bar to spin. Three 6s take the whole jackpot.</div>
+
+    <div class="beat-deck" aria-label="Game music">
+      <div class="beat-head">
+        <span class="beat-title">Four Beats &middot; Original Instrumentals</span>
+        <button class="music-btn" id="musicBtn" type="button" aria-pressed="true">Music: On</button>
+      </div>
+      <div class="beat-grid" id="beatGrid" role="group" aria-label="Choose one of four beats"></div>
+      <div class="beat-status" id="beatStatus">The beat starts when the page opens — if your browser blocks it, tap anywhere and it drops.</div>
+    </div>
+
+    <div class="hint">Tip: press the space bar to spin. Four beats to the bar, four beats to choose from — switch anytime, even mid-spin. Three 6s take the whole jackpot.</div>
   </main>
 
   <section class="panels">
@@ -259,6 +291,7 @@
   <footer>
     <span class="brand">BigMoney666.com</span> — a DYE Productions game room.<br>
     Free to play with play-money coins. No real money is wagered, won, or paid out — ever.<br>
+    The four beats are original instrumentals synthesized live in your browser — no samples, nothing borrowed.<br>
     Original code, open source: save this one file and it plays anywhere.
   </footer>
 </div>
@@ -311,19 +344,36 @@
     }, 450);
   })();
 
-  /* ---------- Sound (synthesized, no audio files) ---------- */
-  var audioCtx = null;
+  /* ---------- Sound (synthesized, no audio files, no samples) ---------- */
+  var audioCtx = null, musicGain = null, sfxGain = null, noiseBuffer = null;
+  function ensureAudio(){
+    if (audioCtx) return audioCtx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = new AC();
+    var comp = audioCtx.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.ratio.value = 6;
+    comp.connect(audioCtx.destination);
+    musicGain = audioCtx.createGain(); musicGain.gain.value = 0;
+    musicGain.connect(comp);
+    sfxGain = audioCtx.createGain(); sfxGain.gain.value = 0.9;
+    sfxGain.connect(comp);
+    noiseBuffer = audioCtx.createBuffer(1, audioCtx.sampleRate, audioCtx.sampleRate);
+    var data = noiseBuffer.getChannelData(0);
+    for (var i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    return audioCtx;
+  }
   function tone(freq, start, dur, type, vol){
     if (!soundOn) return;
     try{
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (!ensureAudio()) return;
       if (audioCtx.state === "suspended") audioCtx.resume();
       var o = audioCtx.createOscillator(), g = audioCtx.createGain();
       o.type = type || "sine"; o.frequency.value = freq;
       var t = audioCtx.currentTime + start;
       g.gain.setValueAtTime(vol || 0.12, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      o.connect(g); g.connect(audioCtx.destination);
+      o.connect(g); g.connect(sfxGain);
       o.start(t); o.stop(t + dur + 0.02);
     }catch(e){ /* sound is a bonus, never a blocker */ }
   }
@@ -337,6 +387,300 @@
     [392,523,659,784,1047,784,1047,1319,1568].forEach(function(f,i){ tone(f, i*0.13, .3, "square", .09); });
     tone(98, 0, 1.4, "sawtooth", .05);
   }
+
+  /* ---------- Four original beats ----------
+     Four instrumental loops, each four beats to the bar (4/4), written for
+     this game and synthesized live — no recordings, no samples, nothing
+     borrowed from anybody's song. Pick one; it plays while you spin. */
+  var BEATS = [
+    { name:"Westside Cruise", vibe:"smooth G-funk whistle", bpm:92, swing:0.10,
+      kick:[0,7,10], kickFill:[14], snare:[4,12], clap:false, hat16:false, openHat:[14], shaker:false, ghostSnare:false,
+      roots:[33,29,36,31],
+      bass:[0,null,null,0,null,null,12,null,0,null,7,null,10,null,12,null],
+      chords:[[57,60,64,67],[53,57,60,64],[55,59,60,64],[55,59,62,64]],
+      stab:[0,10], chordType:"keys", leadType:"whistle",
+      lead:{0:76,6:74,10:72,14:74,16:77,22:76,26:72,32:79,38:76,42:74,48:74,54:71,58:72,62:69} },
+    { name:"Corpus Nights", vibe:"slow soul keys", bpm:84, swing:0.12,
+      kick:[0,10], kickFill:[7], snare:[4,12], clap:false, hat16:false, openHat:[], shaker:false, ghostSnare:false,
+      roots:[38,34,41,33],
+      bass:[0,null,null,null,null,null,7,null,0,null,null,12,null,null,10,null],
+      chords:[[53,57,60,64],[46,50,53,57],[53,57,60,64],[52,55,59,61]],
+      stab:[0,7], chordType:"keys", leadType:"keys",
+      lead:{0:74,4:72,8:69,12:65,16:70,20:69,24:65,28:62,32:69,36:72,40:77,44:76,48:73,52:69,56:64,60:69} },
+    { name:"Big Money Bounce", vibe:"bouncy clap groove", bpm:101, swing:0.05,
+      kick:[0,7,8,10], kickFill:[14], snare:[4,12], clap:true, hat16:true, openHat:[14], shaker:false, ghostSnare:false,
+      roots:[36,32,39,34],
+      bass:[0,null,12,null,0,null,12,null,0,null,10,null,12,null,14,null],
+      chords:[[55,58,60,63],[56,60,63,67],[55,58,62,63],[58,62,65,68]],
+      stab:[0,6,11], chordType:"stab", leadType:"pluck",
+      lead:{0:72,3:75,6:79,10:75,16:80,19:79,22:75,26:72,32:79,35:82,38:79,42:75,48:77,51:74,54:70,58:74,62:72} },
+    { name:"Jackpot Funk", vibe:"fast funk plucks", bpm:108, swing:0.07,
+      kick:[0,3,8,10], kickFill:[14], snare:[4,12], clap:false, hat16:true, openHat:[2], shaker:true, ghostSnare:true,
+      roots:[40,33,38,35],
+      bass:[0,null,12,0,null,null,12,null,0,null,10,12,null,14,null,12],
+      chords:[[52,55,59,62],[49,52,55,61],[50,54,57,61],[51,54,57,59]],
+      stab:[0,3,8,11], chordType:"pluck", leadType:"pluck",
+      lead:{0:76,2:74,5:71,8:74,11:76,16:73,18:76,21:79,24:76,32:78,34:76,37:74,40:73,48:75,50:74,53:71,56:75,59:78,62:76} }
+  ];
+  var musicOn = true;          /* on by default — starts when the page opens */
+  var selectedBeat = 0;
+  var musicPlaying = false;
+  var schedulerTimer = null;
+  var currentStep = 0;         /* 0..63 — four bars of 16 steps */
+  var nextStepTime = 0;
+  var lastLeadFreq = null;
+
+  function midiHz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+  function noiseSrc(){
+    var s = audioCtx.createBufferSource();
+    s.buffer = noiseBuffer; s.loop = true;
+    return s;
+  }
+  function playKick(t){
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(150, t);
+    o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+    g.gain.setValueAtTime(0.95, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+    o.connect(g); g.connect(musicGain);
+    o.start(t); o.stop(t + 0.3);
+  }
+  function playSnare(t, clap, vol){
+    var bursts = clap ? [0, 0.012, 0.024] : [0];
+    bursts.forEach(function(off, i){
+      var n = noiseSrc(), f = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+      f.type = "bandpass"; f.frequency.value = clap ? 1400 : 1900; f.Q.value = 0.9;
+      var last = i === bursts.length - 1;
+      g.gain.setValueAtTime(vol * (last ? 1 : 0.55), t + off);
+      g.gain.exponentialRampToValueAtTime(0.001, t + off + (last ? 0.18 : 0.05));
+      n.connect(f); f.connect(g); g.connect(musicGain);
+      n.start(t + off); n.stop(t + off + 0.22);
+    });
+    if (!clap){
+      var o = audioCtx.createOscillator(), g2 = audioCtx.createGain();
+      o.type = "triangle"; o.frequency.value = 192;
+      g2.gain.setValueAtTime(vol * 0.5, t);
+      g2.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+      o.connect(g2); g2.connect(musicGain);
+      o.start(t); o.stop(t + 0.11);
+    }
+  }
+  function playHat(t, open, vol){
+    var n = noiseSrc(), f = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+    f.type = "highpass"; f.frequency.value = 7200;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + (open ? 0.32 : 0.045));
+    n.connect(f); f.connect(g); g.connect(musicGain);
+    n.start(t); n.stop(t + (open ? 0.36 : 0.07));
+  }
+  function playCrash(t){
+    var n = noiseSrc(), f = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+    f.type = "highpass"; f.frequency.value = 5200;
+    g.gain.setValueAtTime(0.045, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 1.0);
+    n.connect(f); f.connect(g); g.connect(musicGain);
+    n.start(t); n.stop(t + 1.05);
+  }
+  function playBass(t, midi, dur){
+    var o = audioCtx.createOscillator(), sub = audioCtx.createOscillator();
+    var f = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+    o.type = "sawtooth"; o.frequency.value = midiHz(midi);
+    sub.type = "sine"; sub.frequency.value = midiHz(midi);
+    f.type = "lowpass"; f.frequency.value = 520; f.Q.value = 2;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.34, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(f); sub.connect(f); f.connect(g); g.connect(musicGain);
+    o.start(t); o.stop(t + dur + 0.03);
+    sub.start(t); sub.stop(t + dur + 0.03);
+  }
+  function playChord(t, notes, type, dur){
+    notes.forEach(function(m){
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type === "keys" ? "triangle" : "square";
+      o.frequency.value = midiHz(m);
+      var peak = type === "keys" ? 0.055 : 0.032;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      if (type === "keys"){
+        o.connect(g);
+      } else {
+        var f = audioCtx.createBiquadFilter();
+        f.type = "lowpass"; f.frequency.value = 1900;
+        o.connect(f); f.connect(g);
+      }
+      g.connect(musicGain);
+      o.start(t); o.stop(t + dur + 0.03);
+    });
+  }
+  function playLead(t, midi, type, dur){
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    var freq = midiHz(midi);
+    o.type = type === "whistle" ? "sine" : (type === "keys" ? "triangle" : "square");
+    if (type === "whistle" && lastLeadFreq){
+      o.frequency.setValueAtTime(lastLeadFreq, t);
+      o.frequency.exponentialRampToValueAtTime(freq, t + 0.07);
+    } else {
+      o.frequency.setValueAtTime(freq, t);
+    }
+    lastLeadFreq = freq;
+    if (type === "whistle"){
+      var lfo = audioCtx.createOscillator(), lfoG = audioCtx.createGain();
+      lfo.frequency.value = 5.5;
+      lfoG.gain.setValueAtTime(0, t);
+      lfoG.gain.linearRampToValueAtTime(freq * 0.006, t + 0.18);
+      lfo.connect(lfoG); lfoG.connect(o.frequency);
+      lfo.start(t); lfo.stop(t + dur + 0.05);
+    }
+    var peak = type === "whistle" ? 0.13 : (type === "keys" ? 0.11 : 0.055);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    if (type === "pluck"){
+      var f = audioCtx.createBiquadFilter();
+      f.type = "lowpass"; f.frequency.value = 2600;
+      o.connect(f); f.connect(g);
+    } else {
+      o.connect(g);
+    }
+    g.connect(musicGain);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function scheduleStep(step, t, stepDur){
+    var beat = BEATS[selectedBeat];
+    var bar = Math.floor(step / 16), s = step % 16;
+    if (s % 2 === 1) t += beat.swing * stepDur;   /* laid-back swing */
+    if (step === 0) playCrash(t);
+    if (beat.kick.indexOf(s) !== -1 || (bar === 3 && beat.kickFill.indexOf(s) !== -1)) playKick(t);
+    if (beat.snare.indexOf(s) !== -1) playSnare(t, beat.clap, 0.42);
+    if (beat.ghostSnare && bar === 3 && s === 15) playSnare(t, false, 0.14);
+    if (beat.openHat.indexOf(s) !== -1) playHat(t, true, 0.11);
+    else if (beat.hat16) playHat(t, false, s % 4 === 0 ? 0.12 : (s % 2 === 0 ? 0.085 : 0.05));
+    else if (s % 2 === 0) playHat(t, false, s % 4 === 0 ? 0.11 : 0.08);
+    if (beat.shaker && s % 4 === 2) playHat(t, false, 0.035);
+    var off = beat.bass[s];
+    if (off !== null && off !== undefined){
+      playBass(t, beat.roots[bar] + off, stepDur * (off >= 12 ? 1.5 : 2.3));
+    }
+    if (beat.stab.indexOf(s) !== -1){
+      playChord(t, beat.chords[bar], beat.chordType,
+                beat.chordType === "keys" ? stepDur * 9 : stepDur * 2.2);
+    }
+    var lm = beat.lead[step];
+    if (lm) playLead(t, lm, beat.leadType, stepDur * (beat.leadType === "whistle" ? 3.4 : 2.6));
+  }
+  function schedulerTick(){
+    if (!musicPlaying || !audioCtx) return;
+    if (nextStepTime < audioCtx.currentTime - 0.1){
+      nextStepTime = audioCtx.currentTime + 0.05;  /* woke from a throttle/sleep */
+    }
+    while (nextStepTime < audioCtx.currentTime + 0.25){
+      var stepDur = 60 / BEATS[selectedBeat].bpm / 4;
+      scheduleStep(currentStep, nextStepTime, stepDur);
+      nextStepTime += stepDur;
+      currentStep = (currentStep + 1) % 64;
+    }
+  }
+  function updateMusicUI(){
+    var btn = $("musicBtn"), status = $("beatStatus"), beat = BEATS[selectedBeat];
+    btn.textContent = "Music: " + (musicOn ? "On" : "Off");
+    btn.setAttribute("aria-pressed", musicOn ? "true" : "false");
+    $("beatGrid").querySelectorAll(".beat-btn").forEach(function(b, i){
+      b.setAttribute("aria-pressed", i === selectedBeat ? "true" : "false");
+    });
+    if (!musicOn){
+      status.textContent = "Music is off. Tap Music: Off above to bring the beat back.";
+    } else if (musicPlaying){
+      status.textContent = "Now playing: Beat " + (selectedBeat + 1) + " — " + beat.name +
+        " (" + beat.bpm + " BPM). Tap another beat to switch it up.";
+    } else {
+      status.textContent = "Tap anywhere and the beat drops: Beat " + (selectedBeat + 1) +
+        " — " + beat.name + ".";
+    }
+  }
+  function beginScheduler(){
+    if (musicPlaying || !musicOn || !audioCtx) return;
+    musicPlaying = true;
+    currentStep = 0;
+    lastLeadFreq = null;
+    nextStepTime = audioCtx.currentTime + 0.06;
+    musicGain.gain.cancelScheduledValues(audioCtx.currentTime);
+    musicGain.gain.setTargetAtTime(0.55, audioCtx.currentTime, 0.05);
+    schedulerTimer = setInterval(schedulerTick, 40);
+    schedulerTick();
+    updateMusicUI();
+  }
+  function startMusic(){
+    if (!musicOn) { updateMusicUI(); return; }
+    try{
+      if (!ensureAudio()) { updateMusicUI(); return; }
+      if (audioCtx.state === "running"){ beginScheduler(); return; }
+      var p = audioCtx.resume();
+      if (p && p.then){
+        p.then(function(){ if (musicOn && audioCtx.state === "running") beginScheduler(); })
+         .catch(function(){ updateMusicUI(); });
+      }
+      updateMusicUI();
+    }catch(e){ updateMusicUI(); }
+  }
+  function stopMusic(){
+    musicPlaying = false;
+    if (schedulerTimer){ clearInterval(schedulerTimer); schedulerTimer = null; }
+    if (audioCtx && musicGain){
+      musicGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      musicGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.03);
+    }
+    updateMusicUI();
+  }
+
+  /* Beat picker buttons */
+  (function buildBeatButtons(){
+    var grid = $("beatGrid");
+    BEATS.forEach(function(beat, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "beat-btn";
+      b.setAttribute("aria-pressed", i === selectedBeat ? "true" : "false");
+      b.setAttribute("aria-label", "Play beat " + (i + 1) + ": " + beat.name + ", " + beat.bpm + " BPM");
+      var num = document.createElement("span"); num.className = "num";
+      num.textContent = "BEAT " + (i + 1) + " · " + beat.bpm + " BPM";
+      var name = document.createElement("span"); name.className = "bname";
+      name.textContent = beat.name;
+      var vibe = document.createElement("span"); vibe.className = "bvibe";
+      vibe.textContent = beat.vibe;
+      b.appendChild(num); b.appendChild(name); b.appendChild(vibe);
+      b.addEventListener("click", function(){
+        selectedBeat = i;
+        lastLeadFreq = null;
+        if (musicOn) startMusic();   /* picking a beat also drops it */
+        updateMusicUI();
+      });
+      grid.appendChild(b);
+    });
+  })();
+  $("musicBtn").addEventListener("click", function(){
+    musicOn = !musicOn;
+    if (musicOn) startMusic(); else stopMusic();
+    updateMusicUI();
+  });
+  /* If the browser blocked autoplay, the first tap/click/key anywhere
+     starts the music — unless that tap is the music controls themselves. */
+  function firstInteraction(e){
+    if (!musicOn || musicPlaying) return;
+    if (e.target && e.target.closest && e.target.closest("#musicBtn,.beat-btn")) return;
+    startMusic();
+  }
+  document.addEventListener("pointerdown", firstInteraction);
+  document.addEventListener("keydown", firstInteraction);
+  document.addEventListener("visibilitychange", function(){
+    if (!audioCtx || !musicPlaying) return;
+    if (document.hidden){ audioCtx.suspend(); }
+    else if (musicOn){
+      nextStepTime = Math.max(nextStepTime, audioCtx.currentTime + 0.06);
+      audioCtx.resume();
+    }
+  });
 
   /* ---------- Game logic ---------- */
   function pickSymbol(){
@@ -522,7 +866,7 @@
   });
   $("soundBtn").addEventListener("click", function(){
     soundOn = !soundOn;
-    this.textContent = "Sound: " + (soundOn ? "On" : "Off");
+    this.textContent = "Effects: " + (soundOn ? "On" : "Off");
     this.setAttribute("aria-pressed", soundOn ? "true" : "false");
     if (soundOn) tone(784, 0, .12, "triangle", .1);
   });
@@ -538,6 +882,20 @@
   }, 4000);
 
   renderMeters(0);
+
+  /* Music on as soon as the site opens, as far as the browser allows.
+     Where autoplay is blocked, the first tap anywhere starts it instead. */
+  updateMusicUI();
+  (function attemptAutoplay(){
+    try{
+      if (navigator.getAutoplayPolicy &&
+          navigator.getAutoplayPolicy("audiocontext") === "disallowed"){
+        updateMusicUI();   /* wait for the first tap — no console warning */
+        return;
+      }
+    }catch(e){ /* fall through and just try */ }
+    startMusic();
+  })();
 })();
 </script>
 </body>
